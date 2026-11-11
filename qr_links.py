@@ -2,6 +2,7 @@
 
 - 每題一個短代碼 code（6 碼，不含易混淆字元），QR 內容為 <公開網址>/?q=<code>
 - 可隨時換影片（講義不用重印）、停用單題、統計掃描次數
+- 分班印製：QR 加上 &c=<班級代號>，掃描明細記在 qr_scans，可統計到補習班／老師／班級（學生免登入，所以不到個人）
 - 存在 data/qbank.sqlite 的 qr_links 表
 """
 from __future__ import annotations
@@ -17,10 +18,15 @@ SCHEMA = """create table if not exists qr_links (
   scans integer default 0, last_scan text, updated_at text, note text)"""
 
 
+SCANS_SCHEMA = """create table if not exists qr_scans (
+  id integer primary key autoincrement, ts text not null, code text, question_id text, class_tag text)"""
+
+
 def connect() -> sqlite3.Connection:
     import db
     con = db.connect("qbank", path=DB)
     con.execute(SCHEMA)
+    con.execute(SCANS_SCHEMA)
     con.execute("create table if not exists settings (key text primary key, value text)")
     return con
 
@@ -116,18 +122,43 @@ def set_video(question_id: str, url: str, enabled: bool = True) -> str:
     return code
 
 
-def record_scan(code: str) -> None:
+def class_tag(class_id: str) -> str:
+    """班級的 4 碼代號（由班級編號算出、固定不變），印在分班 QR 的 &c= 後面。"""
+    import hashlib
+    h = int(hashlib.sha1(class_id.encode()).hexdigest(), 16)
+    return "".join(ALPHABET[(h >> (5 * i)) % len(ALPHABET)] for i in range(4))
+
+
+def record_scan(code: str, tag: str = "") -> None:
+    """記一次掃描：總次數＋一筆明細（哪一題、哪一班的講義、何時）。"""
+    tag = re.sub(r"[^0-9A-Z]", "", (tag or "").upper())[:8]
     con = connect()
+    rec = con.execute("select question_id from qr_links where code=?", (code,)).fetchone()
     con.execute("update qr_links set scans=scans+1, last_scan=? where code=?", (now(), code))
+    con.execute("insert into qr_scans (ts, code, question_id, class_tag) values (?,?,?,?)",
+                (now(), code, rec[0] if rec else "", tag))
     con.commit(); con.close()
+
+
+def scans(since: str = "", until: str = "") -> list[dict]:
+    con = connect()
+    try:
+        sql, args = "select ts, code, question_id, class_tag from qr_scans where 1=1", []
+        if since:
+            sql += " and ts>=?"; args.append(since)
+        if until:
+            sql += " and ts<?"; args.append(until)
+        return [dict(zip(["ts", "code", "question_id", "class_tag"], r)) for r in con.execute(sql, args)]
+    finally:
+        con.close()
 
 
 def now() -> str:
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
-def link(base_url: str, code: str) -> str:
-    return f"{base_url.rstrip('/')}/?q={code}"
+def link(base_url: str, code: str, tag: str = "") -> str:
+    return f"{base_url.rstrip('/')}/?q={code}" + (f"&c={tag}" if tag else "")
 
 
 def qr_png(text: str) -> bytes:
@@ -143,11 +174,11 @@ def mode() -> str:
     return get_setting("qr_mode", "basic")
 
 
-def target(question_id: str, base_url: str) -> str | None:
-    """依目前模式回傳這題 QR 要放的網址；基本模式沒有影片時回傳 None。"""
+def target(question_id: str, base_url: str, tag: str = "") -> str | None:
+    """依目前模式回傳這題 QR 要放的網址；基本模式沒有影片時回傳 None。tag＝班級代號（分班印製，用於分班統計）。"""
     rec = get(question_id)
     if mode() == "addon":
-        return link(base_url, rec["code"] if rec else ensure(question_id))
+        return link(base_url, rec["code"] if rec else ensure(question_id), tag)
     vid = youtube_id((rec or {}).get("video_url") or "")
     return f"https://youtu.be/{vid}" if vid and (rec or {}).get("enabled", 1) else None
 

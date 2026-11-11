@@ -198,7 +198,7 @@ if _q:
         st.info("這題的講解影片準備中，請稍後再掃一次。")
         st.stop()
     if not st.session_state.get(f"scanned_{rec['code']}"):
-        qr_links.record_scan(rec["code"])
+        qr_links.record_scan(rec["code"], st.query_params.get("c", ""))
         st.session_state[f"scanned_{rec['code']}"] = True
     st.video(f"https://www.youtube.com/watch?v={vid}")
     st.link_button("在 YouTube App 開啟", f"https://youtu.be/{vid}", width="stretch")

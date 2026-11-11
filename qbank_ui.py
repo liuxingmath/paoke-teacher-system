@@ -227,6 +227,17 @@ def qr_tab() -> None:
                         format_func=lambda code: f"{next(x['name'] for x in chs if x['code'] == code)}（{by_ch.get(code, 0)} 題）")
     items = query(ch, "", [], [], [], [], "")
     links = qr_links.all_for([i["id"] for i in items])
+    tag, tag_name = "", ""
+    if addon:
+        import store
+        classes = store.load_school()["classes"]
+        kname = {k["id"]: k["name"] for k in store.load_school()["cram_schools"]}
+        opts = [""] + [c["id"] for c in classes]
+        lab = lambda cid: "不分班（只統計總次數）" if not cid else (lambda c: f"{kname.get(c['school_id'], '')}｜{c['grade']}{c['subject']}｜"
+                                                                       f"週{'一二三四五六日'[c['weekday']]}")(next(c for c in classes if c["id"] == cid))
+        cid = st.selectbox("這批 QR 要印給哪一班（分班印製才能統計到班級／老師／補習班）", opts, format_func=lab, key="qr_cls")
+        if cid:
+            tag, tag_name = qr_links.class_tag(cid), lab(cid).replace("｜", "_")
     df = pd.DataFrame([{"題號": i["id"], "題目": plain(i["questions"][0]["stem"]),
                         "代碼": links.get(i["id"], {}).get("code", ""),
                         "YouTube 網址": links.get(i["id"], {}).get("video_url", ""),
@@ -255,17 +266,17 @@ def qr_tab() -> None:
         else:
             st.rerun()
     if b.button("下載本章 QR（ZIP）", key="qr_zip", width="stretch"):
-        pairs = [(i["id"], u) for i in items if (u := qr_links.target(i["id"], base))]
+        pairs = [(i["id"], u) for i in items if (u := qr_links.target(i["id"], base, tag))]
         if len(pairs) < len(items):
             st.info(f"{len(items) - len(pairs)} 題沒有影片或已停用，未產生 QR。")
-        st.session_state["qr_zip_data"] = (ch, qr_links.qr_zip(pairs))
-    if st.session_state.get("qr_zip_data", (None,))[0] == ch:
-        st.download_button("⬇ 下載 QR 壓縮檔", st.session_state["qr_zip_data"][1], f"QR_{ch.replace('/', '_')}.zip",
-                           "application/zip", key="qr_zip_dl")
+        st.session_state["qr_zip_data"] = ((ch, tag), qr_links.qr_zip(pairs))
+    if st.session_state.get("qr_zip_data", (None,))[0] == (ch, tag):
+        st.download_button("⬇ 下載 QR 壓縮檔", st.session_state["qr_zip_data"][1],
+                           f"QR_{ch.replace('/', '_')}" + (f"_{tag_name}" if tag_name else "") + ".zip", "application/zip", key="qr_zip_dl")
     st.divider()
     pick = st.selectbox("單題預覽", [i["id"] for i in items], key="qr_pick",
                         format_func=lambda i: f"{i}｜{plain(next(x for x in items if x['id'] == i)['questions'][0]['stem'], 24)}")
-    url = qr_links.target(pick, base)
+    url = qr_links.target(pick, base, tag)
     if not url:
         st.info("這題還沒有設定 YouTube 網址（或已停用），設定後才能產生 QR。")
         return
@@ -280,6 +291,44 @@ def qr_tab() -> None:
                  + ("\n\n:orange[尚未設定影片]" if not rec.get("video_url") else ""))
     c[1].markdown(info)
     c[1].download_button("下載這張 QR（PNG）", qr_links.qr_png(url), f"{pick}.png", "image/png", key="qr_one")
+
+
+
+def scan_stats() -> None:
+    """掃描統計：依補習班、老師、班級、題目。分班印製的 QR 才統計得到班級（學生免登入，所以不到個人）。"""
+    import datetime as _dt
+    import qr_links, store
+    st.subheader("📊 掃描統計")
+    c = st.columns(2)
+    since = c[0].date_input("起", _dt.date.today() - _dt.timedelta(days=30), key="qs_s")
+    until = c[1].date_input("迄", _dt.date.today(), key="qs_e")
+    rows = qr_links.scans(since.isoformat(), (until + _dt.timedelta(days=1)).isoformat())
+    if not rows:
+        st.caption("這段期間還沒有掃描紀錄。"); return
+    sch, users = store.load_school(), {u["user_id"]: u["name"] for u in store.load_users()["users"]}
+    kname = {k["id"]: k["name"] for k in sch["cram_schools"]}
+    by_tag = {qr_links.class_tag(c["id"]): c for c in sch["classes"]}
+    df = pd.DataFrame([{**r, "補習班": kname.get(by_tag[r["class_tag"]]["school_id"], "") if r["class_tag"] in by_tag else "（不分班）",
+                        "老師": users.get(by_tag[r["class_tag"]]["teacher_id"], "") if r["class_tag"] in by_tag else "（不分班）",
+                        "班級": (lambda x: f"{kname.get(x['school_id'], '')}｜{x['grade']}{x['subject']}")(by_tag[r["class_tag"]])
+                        if r["class_tag"] in by_tag else "（不分班）"} for r in rows])
+    m = st.columns(3)
+    m[0].metric("掃描次數", len(df)); m[1].metric("有掃描的題目", df["question_id"].nunique())
+    m[2].metric("分班可辨識", f"{(df['補習班'] != '（不分班）').mean():.0%}")
+    t1, t2, t3, t4 = st.tabs(["依補習班", "依老師", "依班級", "最常被掃的題目"])
+    for tab, col in ((t1, "補習班"), (t2, "老師"), (t3, "班級")):
+        with tab:
+            g = df.groupby(col).agg(掃描次數=("ts", "count"), 題目數=("question_id", "nunique"),
+                                    最後一次=("ts", "max")).sort_values("掃描次數", ascending=False).reset_index()
+            g["最後一次"] = g["最後一次"].str.replace("T", " ").str[:16]
+            st.dataframe(g, hide_index=True, width="stretch")
+    with t4:
+        top = df.groupby("question_id").agg(掃描次數=("ts", "count"), 班級數=("班級", "nunique")).sort_values(
+            "掃描次數", ascending=False).head(20).reset_index().rename(columns={"question_id": "題號"})
+        items = get_items(top["題號"].tolist())
+        top.insert(1, "題目", [plain(items[i]["questions"][0]["stem"], 30) if i in items else "" for i in top["題號"]])
+        st.dataframe(top, hide_index=True, width="stretch")
+        st.caption("掃最多次的題目，通常就是學生最卡的地方，可以優先加強講解。")
 
 
 def page(me: dict, has, grades_all: list[str]) -> None:
@@ -298,13 +347,15 @@ def page(me: dict, has, grades_all: list[str]) -> None:
     st.caption(f"題庫目前共 {total} 題。題目由地端模型依《題庫資料規範》轉換後匯入；"
                "未轉換的章節會顯示 0 題。")
     if not gkeys:  # 只有管理權限、沒有選題範圍（例如系統管理員）
-        t_up, t_qr = st.tabs(["⬆ 上傳建檔", "🔗 講解影片／QR"])
+        t_up, t_qr, t_st = st.tabs(["⬆ 上傳建檔", "🔗 講解影片／QR", "📊 掃描統計"])
         with t_up:
             upload_tab()
         with t_qr:
             qr_tab()
+        with t_st:
+            scan_stats()
         return
-    names = ["🔎 選題", f"📄 已選題目（{len(st.session_state.paper)}）"] + (["⬆ 上傳建檔", "🔗 講解影片／QR"] if admin else [])
+    names = ["🔎 選題", f"📄 已選題目（{len(st.session_state.paper)}）"] + (["⬆ 上傳建檔", "🔗 講解影片／QR", "📊 掃描統計"] if admin else [])
     tabs = st.tabs(names)
     t_pick, t_paper = tabs[0], tabs[1]
     if admin:
@@ -312,6 +363,8 @@ def page(me: dict, has, grades_all: list[str]) -> None:
             upload_tab()
         with tabs[3]:
             qr_tab()
+        with tabs[4]:
+            scan_stats()
     with t_pick:
         c = st.columns([1, 2, 2])
         gk = c[0].selectbox("年級學期", [g["key"] for g in gkeys], key="qb_g")
