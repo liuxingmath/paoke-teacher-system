@@ -96,3 +96,38 @@ def list_local(folder: str) -> list[str]:
     """本機某資料夾下所有檔案的 rel（搬上 R2 用）。"""
     base = DATA / folder
     return [f"{folder}/{p.relative_to(base).as_posix()}" for p in base.rglob("*") if p.is_file()] if base.exists() else []
+
+
+# ---------------- 用量（R2 檔案空間＋資料庫） ----------------
+R2_FREE_GB = 10.0     # Cloudflare R2 免費額度
+DB_FREE_GB = 0.5      # Neon 免費方案資料庫上限（保守以 0.5 GB 計）
+WARN_RATIO = 0.8      # 用到八成就提醒
+
+
+def usage() -> dict:
+    """回傳 {'files': 位元組, 'files_n': 檔案數, 'db': 位元組, 'files_where', 'db_where'}；查不到的欄位為 None。"""
+    out = {"files": None, "files_n": None, "db": None,
+           "files_where": "Cloudflare R2" if cloud.r2_on() else "本機資料夾",
+           "db_where": "Neon（雲端）" if cloud.db_url() else "本機 SQLite"}
+    try:
+        if cloud.r2_on():
+            total = n = 0
+            for page in cloud.r2().get_paginator("list_objects_v2").paginate(Bucket=cloud.setting("R2_BUCKET")):
+                for o in page.get("Contents", []):
+                    total += o["Size"]; n += 1
+            out["files"], out["files_n"] = total, n
+        else:
+            fs = [p for p in DATA.rglob("*") if p.is_file() and CACHE not in p.parents and p.suffix != ".sqlite"]
+            out["files"], out["files_n"] = sum(p.stat().st_size for p in fs), len(fs)
+    except Exception:
+        pass
+    try:
+        if cloud.db_url():
+            import psycopg
+            with psycopg.connect(cloud.db_url(), connect_timeout=10) as c:
+                out["db"] = c.execute("select pg_database_size(current_database())").fetchone()[0]
+        else:
+            out["db"] = sum(p.stat().st_size for p in DATA.glob("*.sqlite"))
+    except Exception:
+        pass
+    return out

@@ -421,8 +421,41 @@ def day_label(x: date) -> str:
     return f"{head}（{calc.WEEKDAYS[x.weekday()]}）" if n in (0, 1, 2) else f"{head} {calc.WEEKDAYS[x.weekday()]}"
 
 
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _usage() -> dict:
+    import filestore
+    return filestore.usage()  # 每 6 小時查一次，避免一直呼叫雲端
+
+
+def usage_box(compact: bool = True) -> None:
+    """R2 檔案空間＋資料庫用量。高階主管與系統管理者可見；超過八成時醒目提醒。"""
+    import filestore
+    u = _usage()
+    items = [("📁 檔案空間", u["files"], filestore.R2_FREE_GB, u["files_where"]),
+             ("🗄️ 資料庫", u["db"], filestore.DB_FREE_GB, u["db_where"])]
+    warn = [f"{n}已用 {v / 1e9 / cap:.0%}" for n, v, cap, _ in items if v is not None and v / 1e9 >= cap * filestore.WARN_RATIO]
+    if compact and not warn:
+        txt = "　｜　".join(f"{n} {v / 1e9:.2f} / {cap:g} GB" if v is not None else f"{n} 查詢失敗" for n, v, cap, _ in items)
+        st.caption(f"💾 用量：{txt}（每 6 小時更新）")
+        return
+    if warn:
+        st.error("⚠️ 雲端空間快滿了：" + "、".join(warn) + "。請封存舊講義／考卷到 Google 雲端，或評估升級方案。")
+    c = st.columns(2)
+    for col, (n, v, cap, where) in zip(c, items):
+        with col:
+            st.markdown(f"**{n}**　<small>{where}</small>", unsafe_allow_html=True)
+            if v is None:
+                st.caption("查詢失敗")
+            else:
+                st.progress(min(v / 1e9 / cap, 1.0), text=f"{v / 1e9:.2f} GB / {cap:g} GB（{v / 1e9 / cap:.0%}）")
+    if u.get("files_n") is not None:
+        st.caption(f"共 {u['files_n']} 個檔案；免費額度：R2 10 GB、資料庫以 0.5 GB 計。每 6 小時更新。")
+
+
 def page_today():
     st.title(f"{me['name']}，您好")
+    if has(me, "dashboard_view") or has(me, "perm_admin"):
+        usage_box(compact=True)
     n_msg, n_ntf = BADGE.get("💬 聯絡", 0), BADGE.get("🔔 通知", 0)
     if n_msg or n_ntf:
         c1, c2 = st.columns(2)
@@ -1501,6 +1534,9 @@ def page_schools():
 # ================= 9. 系統管理（權限） =================
 def page_admin():
     st.title("系統管理：帳號與權限")
+    with st.container(border=True):
+        st.markdown("##### 💾 雲端用量")
+        usage_box(compact=False)
     mat = pd.DataFrame([{"帳號": u["user_id"], "姓名": u["name"], "角色": role_label(u["role"]),
                          "狀態": "啟用" if u.get("active", True) else "停用",
                          **{PERMS[p]: ("✔" if p in effective(u) else "") for p in PERMS}} for u in USERS])
@@ -1614,7 +1650,7 @@ ROUTES = {
     "💬 聯絡": lambda: comm_ui.page_chat(CTX), "🔔 通知": lambda: comm_ui.page_notifs(CTX),
     "📮 講義回報": lambda: comm_ui.page_report(CTX), "📒 教學筆記": lambda: comm_ui.page_notes(CTX),
     "🧾 薪資確認": lambda: ops_ui.page_payroll(H), "📜 操作紀錄": lambda: ops_ui.page_audit(H), "📈 教師活動彙總": lambda: ops_ui.page_activity(H),
-    "📊 儀表板": lambda: ops_ui.page_dashboard(H), "📥 資料匯入": lambda: ops_ui.page_import(H),
+    "📊 儀表板": lambda: (ops_ui.page_dashboard(H), st.subheader("💾 雲端用量"), usage_box(compact=False)), "📥 資料匯入": lambda: ops_ui.page_import(H),
     "👥 教師與代課": lambda: staff_ui.page_staff(SimpleNamespace(
         sch=sch, users=USERS, users_doc=users_doc, me=me, today=TODAY, TIMES=TIMES, all_events=all_events,
         class_students=class_students, class_label=class_label, cls_by={c["id"]: c for c in sch["classes"]},
