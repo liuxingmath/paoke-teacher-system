@@ -669,7 +669,7 @@ def new_student_id(k: dict, used: set) -> str:
 
 def roster_editor(k: dict, grade: str, key: str) -> bool:
     """編輯某補習班某年級的學生名單；按下儲存回傳 True。"""
-    st.caption("可直接在表格中修改；最下方空白列可新增學生，勾選列後按刪除鍵可移除。修改完請按「儲存名單」。")
+    st.caption("直接點格子修改；在最下方空白列輸入姓名就能新增學生。改完請按「儲存名單」。要刪除學生請用下方「🗑️ 刪除學生」。")
     cols = ["id", "name", "school", "note"]  # 個資最小化：不收家長電話
     df = pd.DataFrame([s for s in k["students"] if s["grade"] == grade], columns=cols)
     ed = st.data_editor(df, num_rows="dynamic", hide_index=True, width="stretch", key=key,
@@ -677,6 +677,19 @@ def roster_editor(k: dict, grade: str, key: str) -> bool:
                                        "name": st.column_config.TextColumn("姓名", required=True),
                                        "school": st.column_config.TextColumn("就讀學校"),
                                        "note": st.column_config.TextColumn("備註")})
+    cur = [s for s in k["students"] if s["grade"] == grade]
+    with st.expander("🗑️ 刪除學生"):
+        gone = st.multiselect("選擇要刪除的學生", [s["id"] for s in cur], key=f"del_{key}",
+                              format_func=lambda i: next(f"{s['name']}（{s.get('school') or '—'}）" for s in cur if s["id"] == i))
+        ok = st.checkbox("確認刪除（這些學生的成績會一起刪除，無法復原）", key=f"delok_{key}")
+        if st.button(f"刪除 {len(gone)} 位學生", key=f"delgo_{key}", disabled=not (gone and ok)):
+            k["students"] = [s for s in k["students"] if s["id"] not in set(gone)]
+            for c in sch["classes"]:
+                if c["school_id"] == k["id"]:
+                    c["scores"] = {sid: v for sid, v in c.get("scores", {}).items() if sid not in set(gone)}
+            store.save_school(sch)
+            st.session_state.pop(key, None)
+            st.success(f"已刪除 {len(gone)} 位學生"); return True
     if not st.button("儲存名單", type="primary", key=f"save_{key}"):
         return False
     used = {s["id"] for s in k["students"]}
