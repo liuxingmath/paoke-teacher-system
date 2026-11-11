@@ -125,7 +125,7 @@ def sample_logs(sch: dict) -> list:
 
 def main(remove: bool = False) -> None:
     sch = store.set_actor(store.load_school(), "system")
-    for k in ("changes", "reports", "notes", "notifs", "messages", "lesson_logs", "groups", "group_notes"):
+    for k in ("changes", "reports", "notes", "notifs", "messages", "lesson_logs", "groups", "group_notes", "payroll"):
         sch[k] = [x for x in sch.get(k, []) if not x.get("sample")]
     for k in sch.get("cram_schools", []):
         k["closures"] = [c for c in k.get("closures", []) if not c.get("sample")]
@@ -181,6 +181,20 @@ def main(remove: bool = False) -> None:
         secs = [code for code, _ in progress_ui.sections_for(c, sch["semester"])]
         if len(secs) > 8 and not (c.get("plan") or {}).get("2"):
             c.setdefault("plan", {})["2"] = {"from": secs[3], "to": secs[8], "review_weeks": 1, "sample": True}
+    # 薪資確認：同一個月有人已審核通過、有人待審核、有人反映有問題、有人還沒確認（審核頁才看得出流程）
+    import services
+    for uid, month, status, extra in [
+            ("ming", "2026-10", "審核通過", {"reviewer": "kai", "review_note": "（範例）堂數無誤", "reviewed_at": "2026-11-05T10:00:00"}),
+            ("zhen", "2026-10", "老師已確認", {}),
+            ("chen", "2026-10", "有問題", {"issue": "（範例）10/14 那堂我有上，系統顯示停課"}),
+            ("ming", "2026-09", "審核通過", {"reviewer": "kai", "review_note": "", "reviewed_at": "2026-10-06T10:00:00"}),
+            ("zhen", "2026-09", "審核通過", {"reviewer": "kai", "review_note": "", "reviewed_at": "2026-10-06T10:00:00"})]:
+        if any(x["id"] == f"{uid}|{month}" for x in sch.get("payroll", [])):
+            continue  # 已有真實確認紀錄就不放範例
+        sm = services.month_summary(sch, uid, month)
+        sch.setdefault("payroll", []).append({**S, "id": f"{uid}|{month}", "user_id": uid, "month": month, "status": status,
+                                              "confirmed_at": f"{month[:5]}{int(month[5:]) + 1:02d}-03T21:00:00",
+                                              "snapshot": {"paid": sm["paid"], "amount": sm["amount"]}, **extra})
     k3 = next((k for k in sch["cram_schools"] if k["id"] == "K003"), None)
     if k3:
         k3["closures"].append({**S, "id": "ZS1", "start": "2026-11-23", "end": "2026-11-29", "reason": "（範例）段考週"})
