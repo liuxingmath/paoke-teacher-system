@@ -1137,7 +1137,43 @@ def page_salary_all():
     sdf = pd.DataFrame(srows)
     spv = sdf.pivot_table(index="補習班", columns="月份", values="金額", aggfunc="sum", fill_value=0)
     spv["學期合計"] = spv.sum(axis=1)
+    st.caption("教師鐘點（依課表推算）")
     st.dataframe(spv.map(money), width="stretch")
+
+    # 本學期各補習班總支出：教師鐘點（自動）＋書本費（人數×單價，可改）＋其他支出（可改）
+    st.markdown("**本學期總支出**（管理層可雙擊白色欄位修改，改完按「儲存」）")
+    can_edit = has(me, "salary_all")
+    key = sem["name"]
+    rows = []
+    for k in sch["cram_schools"]:
+        n_stu = max(len(k.get("students", [])),
+                    sum(int(c.get("size") or 0) for c in sch["classes"] if c["school_id"] == k["id"]))
+        cost = (k.get("costs") or {}).get(key, {})
+        people = int(cost.get("people") or n_stu)
+        fee = int(cost.get("book_fee") or 0)
+        pay = int(sdf[sdf["補習班"] == k["name"]]["金額"].sum())
+        rows.append({"_id": k["id"], "補習班": k["name"], "教師鐘點": pay, "學生人數": people, "書本費／人": fee,
+                     "書本費小計": people * fee, "其他支出": int(cost.get("other") or 0), "其他支出說明": cost.get("other_note", ""),
+                     "總支出": pay + people * fee + int(cost.get("other") or 0)})
+    cdf = pd.DataFrame(rows)
+    ro = lambda lab: st.column_config.NumberColumn(lab, format="NT$ %d", disabled=True)  # noqa: E731
+    ed = st.data_editor(cdf, hide_index=True, width="stretch", key=f"cost_{key}", disabled=not can_edit,
+                        column_config={"_id": None, "補習班": st.column_config.TextColumn("補習班", disabled=True),
+                                       "教師鐘點": ro("教師鐘點"), "書本費小計": ro("書本費小計（人數×單價）"), "總支出": ro("總支出"),
+                                       "學生人數": st.column_config.NumberColumn("學生人數", min_value=0, step=1,
+                                                                             help="預設為名單人數或班級人數，可手動改"),
+                                       "書本費／人": st.column_config.NumberColumn("書本費／人", min_value=0, step=10, format="NT$ %d"),
+                                       "其他支出": st.column_config.NumberColumn("其他支出", min_value=0, step=100, format="NT$ %d"),
+                                       "其他支出說明": st.column_config.TextColumn("其他支出說明")})
+    st.metric("全部補習班本學期總支出", money(int((ed["教師鐘點"] + ed["學生人數"] * ed["書本費／人"] + ed["其他支出"]).sum())))
+    if can_edit and st.button("儲存", type="primary", key="cost_save"):
+        for r in ed.to_dict("records"):
+            k = next(x for x in sch["cram_schools"] if x["id"] == r["_id"])
+            k.setdefault("costs", {})[key] = {"people": int(r["學生人數"] or 0), "book_fee": int(r["書本費／人"] or 0),
+                                             "other": int(r["其他支出"] or 0), "other_note": str(r["其他支出說明"] or "")}
+        store.save_school(sch); st.success("已儲存"); st.rerun()
+    st.caption("書本費小計＝學生人數×書本費／人；學生人數預設取名單人數與班級人數較大者，可改。按「儲存」後總支出才會更新。")
+
     k = st.selectbox("看某間補習班的明細", sorted(sdf["補習班"].unique()), key="sal_school")
     one = sdf[sdf["補習班"] == k]
     c = st.columns(3)
