@@ -183,3 +183,12 @@ D:\MultiAI-Workspace\data\venv_claude\Scripts\python.exe -X utf8 -m streamlit ru
 - 題庫系統只有預留入口。
 - 密碼以 SHA-256 加鹽儲存，適合示範；正式上線建議改用 bcrypt 等慢雜湊，並加上 HTTPS。
 - 老闆、執行長、教務長的實際分工未定，權限先依描述設定。
+
+
+## 每日自動備份（GitHub Actions）
+
+- 每天台灣時間 03:00，`.github/workflows/backup.yml` 把雲端資料庫匯出（pg_dump）存到 R2 的 `backups/db_YYYYMMDD_HHMM.dump`，保留 30 天。
+- 第一次設定：在本機執行 `python -X utf8 tools/set_backup_secrets.py`（把 secrets.toml 的金鑰設成 GitHub Secrets）。
+- 手動備份：GitHub → Actions → 每日資料備份 → Run workflow。
+- 還原（會覆蓋資料庫，先確認）：從 R2 下載 dump 檔後
+  `pg_restore --clean --if-exists --no-owner -d "<DATABASE_URL>" db_YYYYMMDD_HHMM.dump`
