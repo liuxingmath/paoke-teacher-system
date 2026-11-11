@@ -172,10 +172,20 @@ SCHOOL_COLLS = ("school_meta", "cram_schools", "students", "classes", "scores") 
 _ROW_CACHE: dict = {}  # colls → (指紋, rows)：資料沒變就不重新從資料庫整批下載
 
 
+CHANGE_KEY = ("_meta", "change_counter")  # 每次存檔 +1；讀取時比對它，就知道資料有沒有被任何人改過
+
+
 def _fingerprint(con, colls: tuple) -> tuple:
     marks = ",".join("?" * len(colls))
-    return tuple(con.execute(f"select count(*), coalesce(sum(ver), 0), coalesce(max(updated_at), '') "
-                             f"from records where coll in ({marks})", colls).fetchone())
+    row = con.execute("select ver from records where coll=? and id=?", CHANGE_KEY).fetchone()
+    cnt = con.execute(f"select count(*) from records where coll in ({marks})", colls).fetchone()[0]
+    return (row[0] if row else -1, cnt)
+
+
+def _bump(con) -> None:
+    """在存檔的同一個交易裡把變更計數器 +1（沒有就建立）。"""
+    if con.execute("update records set ver=ver+1, updated_at=? where coll=? and id=?", (_now(), *CHANGE_KEY)).rowcount != 1:
+        con.execute("insert into records (coll, id, data, ver, updated_at) values (?,?,?,1,?)", (*CHANGE_KEY, "{}", _now()))
 
 
 def _load(colls: tuple, build) -> dict:
@@ -238,6 +248,8 @@ def _save(doc: dict, flat, colls: tuple) -> int:
                         raise Conflict(f"{key[0]}/{key[1]} 已被他人修改，無法刪除")
                     n += 1
                     log.append(("delete", *key, json.loads(old_data), None))
+            if n:
+                _bump(con)
             con.execute("commit")
         except Exception:
             con.execute("rollback")
