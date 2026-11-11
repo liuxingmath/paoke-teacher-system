@@ -194,13 +194,13 @@ def _bump(con) -> None:
         con.execute("insert into records (coll, id, data, ver, updated_at) values (?,?,?,1,?)", (*CHANGE_KEY, "{}", _now()))
 
 
-FRESH_SECONDS = 8  # 8 秒內重複讀取直接用快取，少跑資料庫（自己存檔會立刻清快取；寫入仍有版本檢查，不會互蓋）
+FRESH_SECONDS = 30  # 30 秒內重複讀取直接用快取，少跑資料庫（自己存檔會立刻清快取；寫入仍有版本檢查，不會互蓋）
 
 
-def _load(colls: tuple, build) -> dict:
+def _load(colls: tuple, build, max_age: float | None = None) -> dict:
     import time
     hit = _ROW_CACHE.get(colls)
-    if hit and time.monotonic() - hit[2] < FRESH_SECONDS:
+    if hit and time.monotonic() - hit[2] < (FRESH_SECONDS if max_age is None else max_age):
         rows = dict(hit[1])
     else:
         con = _conn()
@@ -225,8 +225,9 @@ def load_users() -> dict:
     return _load(USER_COLLS, _build_users)
 
 
-def load_school() -> dict:
-    return _load(SCHOOL_COLLS, _build_school)
+def load_school(max_age: float | None = None) -> dict:
+    """max_age=0：一定先跟資料庫確認有沒有變（聊天室抓新訊息用；沒變時只多一個很小的查詢）。"""
+    return _load(SCHOOL_COLLS, _build_school, max_age)
 
 
 # ---------------- 存檔（只寫變動的列，含版本檢查） ----------------

@@ -343,7 +343,7 @@ def page_chat(ctx: Ctx) -> None:
 
     @st.fragment(run_every=15)
     def messages_view():
-        fresh = store.load_school()  # 每 15 秒檢查新訊息（沒有新訊息時只查一個數字，幾乎不耗資源）
+        fresh = store.load_school(max_age=0)  # 聊天要即時：每次都確認有沒有新訊息  # 每 15 秒檢查新訊息（沒有新訊息時只查一個數字，幾乎不耗資源）
         msgs = [m for m in fresh.get("messages", []) if m["group_id"] == gid]
         msgs.sort(key=lambda m: m["ts"])
         if not msgs:
