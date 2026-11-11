@@ -81,6 +81,10 @@ header, [data-testid="stHeader"] {{background: transparent !important; top: 3rem
 [data-testid="stSidebar"] [data-testid="stExpander"] summary p {{font-size:.95rem; font-weight:700; opacity:.8;}}
 [data-testid="stSidebar"] [data-testid="stExpander"] details {{border:none;}}
 [data-testid="stSidebar"] [class*="st-key-nav_"] {{margin-bottom:-.6rem;}}
+/* 切換頁面時不要閃：關掉「舊畫面變淡」效果、右上角「執行中」小人、頂端彩色進度條 */
+[data-stale="true"], .stale-element, [data-testid="stAppViewBlockContainer"] [data-stale] {{opacity:1 !important; transition:none !important;}}
+[data-testid="stStatusWidget"], [data-testid="stDecoration"] {{display:none !important;}}
+[data-testid="stSkeleton"] {{display:none !important;}}
 /* 表格：只保留點表頭排序，隱藏右上工具列（檢視欄位、下載、搜尋、全螢幕） */
 [data-testid="stElementToolbar"] {{display:none !important;}}
 /* 數字輸入：拿掉 −／+，避免手機誤觸 */
