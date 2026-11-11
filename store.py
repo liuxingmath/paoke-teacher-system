@@ -194,7 +194,7 @@ def _bump(con) -> None:
         con.execute("insert into records (coll, id, data, ver, updated_at) values (?,?,?,1,?)", (*CHANGE_KEY, "{}", _now()))
 
 
-FRESH_SECONDS = 1.5  # 同一次畫面重算內多次讀取，1.5 秒內直接用快取（寫入仍有版本檢查，不會互蓋）
+FRESH_SECONDS = 8  # 8 秒內重複讀取直接用快取，少跑資料庫（自己存檔會立刻清快取；寫入仍有版本檢查，不會互蓋）
 
 
 def _load(colls: tuple, build) -> dict:

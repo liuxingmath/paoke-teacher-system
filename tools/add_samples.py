@@ -103,8 +103,6 @@ def sample_logs(sch: dict) -> list:
            "互動熱絡，搶答踴躍", "小考平均 78 分，粗心錯誤多"]
     out = []
     for cls in sch["classes"]:
-        if cls["teacher_id"] not in ("ming", "zhen"):
-            continue
         secs = progress_ui.sections_for(cls, sch["semester"])
         if not secs:
             continue
@@ -131,6 +129,15 @@ def main(remove: bool = False) -> None:
         sch[k] = [x for x in sch.get(k, []) if not x.get("sample")]
     for k in sch.get("cram_schools", []):
         k["closures"] = [c for c in k.get("closures", []) if not c.get("sample")]
+    sch["classes"] = [c for c in sch["classes"] if not c.get("sample")]
+    for k in sch.get("cram_schools", []):
+        k["students"] = [x for x in k.get("students", []) if not x.get("sample")]
+    for c in sch["classes"]:
+        q = c.pop("sample_quiz", None)
+        c["scores"] = {sid: {a: v for a, v in row.items() if a != q} for sid, row in c.get("scores", {}).items()}
+        c["scores"] = {sid: row for sid, row in c["scores"].items() if row}
+        if isinstance(c.get("plan"), dict):
+            c["plan"] = {n: p for n, p in c["plan"].items() if not p.get("sample")}
     if remove:
         store.save_school(sch); print("已移除所有範例資料"); return
 
@@ -142,6 +149,38 @@ def main(remove: bool = False) -> None:
                                            ("    -3            0            3", W, 44), ("|-3| = 3　　|3| = 3", Y, 52)]))
     ph_n2 = put_photo("TS02", photo_board([("√(a²) = |a|　別忘了絕對值！", Y, 54), ("例：√((-5)²) = |-5| = 5", W, 46),
                                            ("✗ 常見錯誤：√((-5)²) = -5", (255, 140, 140), 46)]))
+    # 主管也各帶一個範例班，讓課表、日誌、成績在每種身分都看得到
+    for cid, tid, kid, grade, wd, start, end, pay in [("CS1", "liu", "K002", "高一", 5, "09:00", "12:00", 2000),
+                                                       ("CS2", "ru", "K004", "高二", 2, "19:00", "21:00", 2000),
+                                                       ("CS3", "kai", "K005", "國二", 3, "19:00", "21:00", 1800),
+                                                       ("CS4", "yun", "K003", "國一", 1, "19:00", "21:00", 1500),
+                                                       ("CS5", "xiao", "K001", "高一", 0, "18:30", "20:30", 1800)]:
+        if any(c["id"] == kid for c in sch["cram_schools"]):
+            sch["classes"].append({**S, "id": cid, "teacher_id": tid, "school_id": kid, "grade": grade, "subject": "數學",
+                                   "weekday": wd, "slot": "早" if start < "12:00" else "晚", "start": start, "end": end,
+                                   "pay_per_session": pay, "size": 20, "assessments": ["第一次段考", "第二次段考", "第三次段考"],
+                                   "scores": {}})
+    # 名單還空的補習班補幾位範例學生（姓名＋學校），成績頁才有東西可以登記
+    for k in sch["cram_schools"]:
+        for g in k.get("grades", []):
+            if not any(s["grade"] == g for s in k["students"]) and any(c["school_id"] == k["id"] and c["grade"] == g for c in sch["classes"]):
+                for i, nm in enumerate(["林小晴", "陳柏翰", "張語彤"]):
+                    k["students"].append({**S, "id": f"{k['id']}SX{g}{i}", "grade": g, "name": f"{nm}（範例）", "school": "", "note": ""})
+    # 每個班：一次範例小考成績、第 2 次段考的進度預排
+    import progress_ui
+    for c in sch["classes"]:
+        studs = [s for k in sch["cram_schools"] if k["id"] == c["school_id"] for s in k["students"] if s["grade"] == c["grade"]]
+        import calc as _calc, datetime as _dt
+        past = [e["date"] for e in _calc.sessions(c, sch["semester"], sch["holidays"], sch.get("changes", []))
+                if not e["off"] and e["date"] < _dt.date.today()]
+        if past and studs and not any(f"{past[-1]:%m/%d} 小考" in row for row in c.get("scores", {}).values()):
+            q = f"{past[-1]:%m/%d} 小考"
+            c["sample_quiz"] = q
+            for i, s in enumerate(studs):
+                c.setdefault("scores", {}).setdefault(s["id"], {})[q] = [88, 72, 95, 64, 80, 91][i % 6]
+        secs = [code for code, _ in progress_ui.sections_for(c, sch["semester"])]
+        if len(secs) > 8 and not (c.get("plan") or {}).get("2"):
+            c.setdefault("plan", {})["2"] = {"from": secs[3], "to": secs[8], "review_weeks": 1, "sample": True}
     k3 = next((k for k in sch["cram_schools"] if k["id"] == "K003"), None)
     if k3:
         k3["closures"].append({**S, "id": "ZS1", "start": "2026-11-23", "end": "2026-11-29", "reason": "（範例）段考週"})
@@ -167,6 +206,12 @@ def main(remove: bool = False) -> None:
         {**S, "id": "RS02", "handout_id": hid, "grade": "國一", "where": "第 2 頁 習題 1", "rtype": "錯字",
          "text": "（範例）「絕對直」應為「絕對值」", "photo": ph_r2, "user_id": "zhen", "ts": "2026-11-08T20:40:00",
          "status": "已發布", "review_note": "已確認", "reviewed_by": "kai"},
+    ]
+    sch["notes"] += [
+        {**S, "id": "TS03", "grade_key": "高一上", "chapter_code": "高一上/1", "title": "（範例）數線與絕對值的不等式",
+         "text": "|x-a|<r 讀成「x 到 a 的距離小於 r」，畫數線比代公式快。", "photo": "", "user_id": "ming", "ts": "2026-11-08T21:00:00"},
+        {**S, "id": "TS04", "grade_key": "國二上", "chapter_code": "國二上/1", "title": "（範例）乘法公式口訣",
+         "text": "(a+b)² 先平方、再兩倍、再平方；學生用顏色標三項最不容易漏。", "photo": "", "user_id": "chen", "ts": "2026-11-07T20:30:00"},
     ]
     sch["notes"] += [
         {**S, "id": "TS01", "grade_key": "國一上", "chapter_code": "國一上/1", "title": "（範例）絕對值用數線講",
@@ -241,8 +286,12 @@ def main(remove: bool = False) -> None:
         sch["notifs"].append({**S, "id": f"NS-{uid}-{len(sch['notifs'])}", "user_id": uid, "ts": "2026-11-11T10:00:00",
                               "title": title, "body": body, "page": page, "read": False})
     # 每類只留一個範例（2026-11-11 使用者要求）
-    KEEP = {"changes": {"XS01"}, "reports": {"RS02"}, "notes": {"TS01"}, "group_notes": {"GNS1"}, "groups": {"GS1", "GS2", "GS3"},
-            "lesson_logs": {"C003|2026-11-09", "C001|2026-11-10"}}
+    # 每個班留最近一篇日誌；審核類各留一筆「待審」可以操作
+    last_log = {}
+    for x in sorted((x for x in sch["lesson_logs"] if x.get("sample")), key=lambda x: x["date"]):
+        last_log[x["class_id"]] = x["id"]
+    KEEP = {"changes": {"XS01", "XS03"}, "reports": {"RS01", "RS02"}, "notes": {"TS01", "TS03", "TS04"}, "group_notes": {"GNS1"},
+            "groups": {"GS1", "GS2", "GS3"}, "lesson_logs": set(last_log.values()) | {"C003|2026-11-09"}}
     for k, ids in KEEP.items():
         sch[k] = [x for x in sch.get(k, []) if not x.get("sample") or x["id"] in ids]
     # 通知：每個帳號各一則（每種身分登入都看得到示範）

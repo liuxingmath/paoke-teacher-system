@@ -4,6 +4,10 @@
 執行：python -X utf8 -m streamlit run app.py
 """
 from __future__ import annotations
+import os as _os, time as _time
+_os.environ["TZ"] = "Asia/Taipei"  # 雲端主機預設是 UTC（慢 8 小時）：一律用台灣時間算「今天」
+if hasattr(_time, "tzset"):
+    _time.tzset()
 import base64
 from datetime import date, timedelta
 from pathlib import Path

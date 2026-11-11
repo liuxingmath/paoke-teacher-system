@@ -9,6 +9,9 @@ token 有效 30 天；改密碼後舊 token 自動失效。
 """
 from __future__ import annotations
 import base64, datetime, hashlib, hmac, json, os, secrets, threading, time
+os.environ["TZ"] = "Asia/Taipei"  # 主機若是 UTC，一律改用台灣時間
+if hasattr(time, "tzset"):
+    time.tzset()
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
