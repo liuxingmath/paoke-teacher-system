@@ -169,11 +169,26 @@ SCHOOL_COLLS = ("school_meta", "cram_schools", "students", "classes", "scores") 
 
 
 # ---------------- 讀取 ----------------
+_ROW_CACHE: dict = {}  # colls → (指紋, rows)：資料沒變就不重新從資料庫整批下載
+
+
+def _fingerprint(con, colls: tuple) -> tuple:
+    marks = ",".join("?" * len(colls))
+    return tuple(con.execute(f"select count(*), coalesce(sum(ver), 0), coalesce(max(updated_at), '') "
+                             f"from records where coll in ({marks})", colls).fetchone())
+
+
 def _load(colls: tuple, build) -> dict:
     con = _conn()
     try:
         _ensure(con)
-        rows = _rows(con, colls)
+        fp = _fingerprint(con, colls)  # 只查 3 個數字；有人新增／修改／刪除時才會變
+        hit = _ROW_CACHE.get(colls)
+        if hit and hit[0] == fp:
+            rows = dict(hit[1])
+        else:
+            rows = _rows(con, colls)
+            _ROW_CACHE[colls] = (fp, dict(rows))
     finally:
         con.close()
     doc = build(rows)

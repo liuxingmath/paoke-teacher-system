@@ -16,6 +16,8 @@ from functools import lru_cache
 
 
 def setting(name: str) -> str:
+    if os.environ.get("PAOKE_FORCE_LOCAL") == "1":  # 測試專用：強制本機模式，絕不碰雲端正式資料
+        return ""
     v = os.environ.get(name, "")
     if v:
         return v
