@@ -97,7 +97,12 @@ def _pool():
     global _POOL
     if _POOL is None:
         from psycopg_pool import ConnectionPool
-        _POOL = ConnectionPool(cloud.db_url(), min_size=1, max_size=8, kwargs={"autocommit": True}, open=True)
+        # Neon 閒置會睡著並關掉連線：借出前先檢查（check），閒置超過 4 分鐘的連線直接汰換（max_idle），
+        # 並開 TCP keepalive，避免拿到已斷線的連線
+        _POOL = ConnectionPool(cloud.db_url(), min_size=1, max_size=8, open=True, max_idle=240,
+                               check=ConnectionPool.check_connection,
+                               kwargs={"autocommit": True, "keepalives": 1, "keepalives_idle": 30,
+                                       "keepalives_interval": 10, "keepalives_count": 3})
     return _POOL
 
 
@@ -119,13 +124,27 @@ class PgConn:
             self._in_tx = True
         elif low in ("commit", "rollback"):
             self._in_tx = False
-        cur = self._con.cursor()
-        for part in (t.split("; ") if low.startswith("begin;") else [t]):
-            if args:
-                cur.execute(_params(part), tuple(args))
-            else:
-                cur.execute(part)
-        return cur
+        import psycopg
+        for attempt in (1, 2):
+            try:
+                cur = self._con.cursor()
+                for part in (t.split("; ") if low.startswith("begin;") else [t]):
+                    if args:
+                        cur.execute(_params(part), tuple(args))
+                    else:
+                        cur.execute(part)
+                return cur
+            except psycopg.OperationalError:
+                # 連線被資料庫關掉（例如 Neon 睡醒）：不在交易中才可安全重試一次，換一條新連線
+                if attempt == 2 or self._in_tx or low.startswith("begin"):
+                    raise
+                try:
+                    self._ctx.__exit__(None, None, None)
+                except Exception:
+                    pass
+                _pool().check()
+                self._ctx = _pool().connection()
+                self._con = self._ctx.__enter__()
 
     def executemany(self, sql: str, seq):
         cur = self._con.cursor()
