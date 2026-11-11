@@ -35,13 +35,19 @@ class Conflict(Exception):
 def _conn() -> sqlite3.Connection:
     """本機：data/system.sqlite；雲端（DATABASE_URL）：PostgreSQL 的 records 表（seq 欄位保留寫入順序，等同 rowid）。"""
     con = db.connect("system", timeout=15, autocommit=True, path=DB)  # 自行控制交易
-    con.execute("pragma journal_mode=wal")
     con.execute("pragma busy_timeout=15000")
-    seq = "seq bigserial, " if db.is_pg() else ""
-    con.execute(f"""create table if not exists records ({seq}
-        coll text not null, id text not null, data text not null, ver integer not null default 1,
-        updated_at text, primary key (coll, id))""")
+    key = ("pg" if db.is_pg() else str(DB))
+    if key not in _READY:  # 建表只在程式啟動後第一次做，省下每次的往返
+        con.execute("pragma journal_mode=wal")
+        seq = "seq bigserial, " if db.is_pg() else ""
+        con.execute(f"""create table if not exists records ({seq}
+            coll text not null, id text not null, data text not null, ver integer not null default 1,
+            updated_at text, primary key (coll, id))""")
+        _READY.add(key)
     return con
+
+
+_READY: set = set()
 
 
 def _now() -> str:
@@ -188,19 +194,27 @@ def _bump(con) -> None:
         con.execute("insert into records (coll, id, data, ver, updated_at) values (?,?,?,1,?)", (*CHANGE_KEY, "{}", _now()))
 
 
+FRESH_SECONDS = 1.5  # 同一次畫面重算內多次讀取，1.5 秒內直接用快取（寫入仍有版本檢查，不會互蓋）
+
+
 def _load(colls: tuple, build) -> dict:
-    con = _conn()
-    try:
-        _ensure(con)
-        fp = _fingerprint(con, colls)  # 只查 3 個數字；有人新增／修改／刪除時才會變
-        hit = _ROW_CACHE.get(colls)
-        if hit and hit[0] == fp:
-            rows = dict(hit[1])
-        else:
-            rows = _rows(con, colls)
-            _ROW_CACHE[colls] = (fp, dict(rows))
-    finally:
-        con.close()
+    import time
+    hit = _ROW_CACHE.get(colls)
+    if hit and time.monotonic() - hit[2] < FRESH_SECONDS:
+        rows = dict(hit[1])
+    else:
+        con = _conn()
+        try:
+            if (str(DB) if not db.is_pg() else "pg") + "#seeded" not in _READY:
+                _ensure(con); _READY.add((str(DB) if not db.is_pg() else "pg") + "#seeded")
+            fp = _fingerprint(con, colls)  # 只查兩個數字；有人新增／修改／刪除時才會變
+            if hit and hit[0] == fp:
+                rows = dict(hit[1])
+            else:
+                rows = _rows(con, colls)
+            _ROW_CACHE[colls] = (fp, dict(rows), time.monotonic())
+        finally:
+            con.close()
     doc = build(rows)
     doc[SNAP] = {k: v for k, v in rows.items()}
     doc["_actor"] = None
@@ -259,6 +273,7 @@ def _save(doc: dict, flat, colls: tuple) -> int:
             audit.log_changes(doc.get("_actor"), log)
         # 更新快照，讓同一次操作中連續存檔也正確
         doc[SNAP] = _rows(con, colls)
+        _ROW_CACHE.pop(colls, None)
     finally:
         con.close()
     return n

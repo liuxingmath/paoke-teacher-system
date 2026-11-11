@@ -569,7 +569,7 @@ def page_schedule():
     st.title(f"{target['name']} 的本學期課表")
     st.caption(f"{sem['name']}：{sem['start']} ～ {sem['end']}｜遇國定假日當天停課、不計薪（補假照常上課）")
     if target["user_id"] == me["user_id"]:
-        calendar_box()
+        pass  # calendar_box()：手機行事曆（.ics）先隱藏，等手機 App／自有主機上線再開放
         staff_ui.my_availability(me, users_doc)
     tid = target["user_id"]
     mine = [c for c in sch["classes"] if c["teacher_id"] == tid]
