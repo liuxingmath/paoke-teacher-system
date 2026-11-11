@@ -89,13 +89,6 @@ header, [data-testid="stHeader"] {{background: transparent !important; top: 3rem
 [data-testid="stElementToolbar"] {{display:none !important;}}
 /* 數字輸入：拿掉 −／+，避免手機誤觸 */
 [data-testid="stNumberInputStepDown"], [data-testid="stNumberInputStepUp"] {{display:none !important;}}
-[data-testid="stSidebar"] [role="radiogroup"] {{gap:2px;}}
-[data-testid="stSidebar"] [role="radiogroup"] label {{width:100%; padding:.55rem .8rem; border-radius:10px; margin:0; cursor:pointer;}}
-[data-testid="stSidebar"] [role="radiogroup"] label > div > div:not([data-testid]) {{display:none;}}
-[data-testid="stSidebar"] [role="radiogroup"] label p {{font-size:1.2rem; font-weight:500;}}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {{background:rgba(128,128,128,.14);}}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{background:rgba(128,128,128,.28);}}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {{font-weight:700;}}
 /* 手機（窄螢幕）：縮邊距、放大可點區域、標題列只留系統名 */
 @media (max-width: 640px) {{
   .block-container {{padding-left:.7rem !important; padding-right:.7rem !important; padding-top:5.6rem !important;}}
@@ -390,12 +383,13 @@ with st.sidebar:
                           type="primary" if n == page else "tertiary", width="stretch")
     st.divider()
     with st.expander("🎨 顯示設定"):
-        f_sel = st.radio("字體大小", list(FONT_SIZES), index=list(FONT_SIZES).index(UI["font"]), horizontal=True, key="ui_font")
-        t_sel = st.radio("外觀", THEMES, index=THEMES.index(UI["theme"]), horizontal=True, key="ui_theme")
+        f_sel = st.segmented_control("字體大小", list(FONT_SIZES), default=UI["font"], key="ui_font") or UI["font"]
+        t_sel = st.segmented_control("外觀", THEMES, default=UI["theme"], key="ui_theme",
+                                     format_func=lambda x: {"跟隨裝置": "自動"}.get(x, x)) or UI["theme"]
         if (f_sel, t_sel) != (UI["font"], UI["theme"]):
             me["ui"] = {"font": f_sel, "theme": t_sel}
             store.save_users(users_doc); st.rerun()
-        st.caption("設定會跟著帳號，換手機或電腦登入也一樣。")
+        st.caption("「自動」會跟著手機或電腦的深淺色設定。設定跟著帳號，換裝置登入也一樣。")
     with st.expander("🔑 修改密碼"):
         if password_form("self_pw", me, users_doc, "修改我的密碼"):
             st.success("密碼已更新")
