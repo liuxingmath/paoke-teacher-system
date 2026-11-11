@@ -5,7 +5,7 @@ qbank/batches/
 *.sqlite-wal
 *.sqlite-shm
 # 密碼與金鑰
-.streamlit/secrets.toml
+.streamlit/secrets.toml*
 *.key
 # Python
 __pycache__/
