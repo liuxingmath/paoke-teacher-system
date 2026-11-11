@@ -115,9 +115,9 @@ def password_form(key: str, user: dict, users_doc: dict, title: str) -> bool:
     """使用者自行修改密碼；成功回傳 True。"""
     with st.form(key, clear_on_submit=True):
         st.markdown(f"**{title}**")
-        old = st.text_input("目前密碼", type="password")
-        p1 = st.text_input("新密碼（至少 8 碼）", type="password")
-        p2 = st.text_input("再輸入一次新密碼", type="password")
+        old = st.text_input("目前密碼", type="password", autocomplete="current-password")
+        p1 = st.text_input("新密碼（至少 8 碼）", type="password", autocomplete="new-password")
+        p2 = st.text_input("再輸入一次新密碼", type="password", autocomplete="new-password")
         if not st.form_submit_button("更新密碼", type="primary", width="stretch"):
             return False
     if not security.verify(user, old)[0]:
@@ -245,8 +245,8 @@ if st.session_state.uid is None:
         st.markdown(f'<h2 style="text-align:center;color:{PRIMARY};margin:0">劉星數學教師系統</h2>'
                     '<p style="text-align:center;color:#555">課表・薪資・學生成績・備課</p>', unsafe_allow_html=True)
         with st.form("login"):
-            uid = st.text_input("帳號或手機號碼")
-            pw = st.text_input("密碼", type="password")
+            uid = st.text_input("帳號或手機號碼", autocomplete="username")  # 讓手機密碼管理員（Face ID／指紋）認得
+            pw = st.text_input("密碼", type="password", autocomplete="current-password")
             remember = st.checkbox("記住我（這台裝置 30 天內不用再登入）", value=True)
             if st.form_submit_button("登入", type="primary", width="stretch"):
                 u, msg = authenticate(uid.strip(), pw)
@@ -1667,8 +1667,8 @@ def page_admin():
 
     with st.expander("重設密碼"):
         st.caption("重設後，對方第一次登入時必須改成自己的密碼。")
-        p1 = st.text_input("新密碼（至少 8 碼）", type="password", key=f"p1_{uid}")
-        p2 = st.text_input("再輸入一次", type="password", key=f"p2_{uid}")
+        p1 = st.text_input("新密碼（至少 8 碼）", type="password", key=f"p1_{uid}", autocomplete="new-password")
+        p2 = st.text_input("再輸入一次", type="password", key=f"p2_{uid}", autocomplete="new-password")
         if st.button("重設密碼", key=f"rs_{uid}"):
             err = "兩次輸入的密碼不同" if p1 != p2 else security.policy_error(uid, p1)
             if err:
@@ -1684,7 +1684,7 @@ def page_admin():
             nname = st.text_input("姓名")
             nphone = st.text_input("手機號碼（可用來登入）")
             nrole = st.selectbox("角色", roles, index=roles.index("teacher"), format_func=role_label)
-            npw = st.text_input("初始密碼（至少 8 碼；對方第一次登入需更改）", type="password")
+            npw = st.text_input("初始密碼（至少 8 碼；對方第一次登入需更改）", type="password", autocomplete="new-password")
             if st.form_submit_button("建立帳號"):
                 nid = nid.strip()
                 err = ("帳號需為英數" if not nid.isalnum() else "帳號已存在" if nid in UBY
