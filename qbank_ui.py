@@ -41,7 +41,9 @@ def db():
         con = _db.connect("qbank")
         con.execute(_db.QUESTIONS_SCHEMA)
         return con
-    return sqlite3.connect(DB)
+    con = sqlite3.connect(DB)
+    con.execute(_db.QUESTIONS_SCHEMA)
+    return con
 
 
 def counts_by(col: str, where: str = "", args: tuple = ()) -> dict:

@@ -25,6 +25,13 @@ ROLE_COLORS = {"owner": "#7b2cbf", "ceo": "#9d4edd", "academic": "#2a9d8f", "tea
 TIMES = [f"{h:02d}:{m:02d}" for h in range(8, 23) for m in (0, 30)]
 
 st.set_page_config(page_title="劉星數學教師系統", page_icon="📘", layout="wide")
+# 雲端主機（Streamlit Cloud 的程式放在 /mount/src）卻沒有資料庫設定：主機硬碟重開就清空，資料會不見 → 直接停住
+import cloud as _cloud  # noqa: E402
+if str(Path(__file__).resolve()).startswith("/mount/src") and not _cloud.db_url():
+    st.error("⚠️ 雲端設定尚未完成：找不到資料庫連線（DATABASE_URL）。\n\n"
+             "請到 Streamlit 右下角「Manage app」→「⋮」→「Settings」→「Secrets」，貼上 secrets.toml 的完整內容後儲存。"
+             "為避免資料遺失，設定完成前系統暫停使用。")
+    st.stop()
 # 下拉選單預設提示改中文（Streamlit 預設是英文 Choose options）
 import functools as _ft  # noqa: E402
 for _n in ("multiselect", "selectbox"):
