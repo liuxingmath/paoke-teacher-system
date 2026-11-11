@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 SECRET_FILE = HERE / "data" / "api_secret.key"
 TOKEN_DAYS = 30
 
-app = FastAPI(title="跑課教師系統 API", version="0.1")
+app = FastAPI(title="劉星數學教師系統 API", version="0.1")
 
 
 # ---------------- token ----------------

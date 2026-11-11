@@ -12,6 +12,7 @@ import datetime, io, json
 from dataclasses import dataclass
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 
 import store
@@ -306,6 +307,16 @@ def page_chat(ctx: Ctx) -> None:
         watch = "（未加入）" if g["kind"] != "all" and me not in g["members"] else ""
         return f"{tag}{g['name']}{watch}" + (f"　🔴 {n}" if n else "")
 
+    if admin:
+        msgs_all = ctx.sch.get("messages", [])
+        with st.expander(f"📋 群組總覽（{len(gs)} 個群組）"):
+            st.dataframe(pd.DataFrame([{
+                "群組": g["name"], "類型": {"all": "全體", "teacher": "教師聯絡", "group": "自訂"}.get(g["kind"], g["kind"]),
+                "成員數": "全體" if g["kind"] == "all" else f"{len(g['members'])} 人",
+                "訊息數": sum(m["group_id"] == g["id"] for m in msgs_all),
+                "最後訊息": (lambda ts: short_time(ts) if ts else "—")(max((m["ts"] for m in msgs_all if m["group_id"] == g["id"]), default="")),
+                "我是否成員": "✔" if g["kind"] == "all" or me in g["members"] else "（管理檢視）"} for g in gs]),
+                hide_index=True, width="stretch")
     gid = st.selectbox("群組", ids, format_func=label, key="chat_g")
     g = next(x for x in gs if x["id"] == gid)
     if (g["kind"] == "all" or me in g["members"]) and unread_in(ctx, gid):

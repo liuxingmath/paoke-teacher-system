@@ -1,4 +1,4 @@
-"""跑課教師系統（Streamlit）：登入 → 左側功能表依權限顯示。
+"""劉星數學教師系統（Streamlit）：登入 → 左側功能表依權限顯示。
 
 不連接 LLM。資料存在 data/system.sqlite（逐筆存放，見 store.py）。
 執行：python -X utf8 -m streamlit run app.py
@@ -24,7 +24,7 @@ PRIMARY = "#1f4e8c"
 ROLE_COLORS = {"owner": "#7b2cbf", "ceo": "#9d4edd", "academic": "#2a9d8f", "teacher": "#1f4e8c", "sysadmin": "#6c757d"}
 TIMES = [f"{h:02d}:{m:02d}" for h in range(8, 23) for m in (0, 30)]
 
-st.set_page_config(page_title="跑課教師系統", page_icon="📘", layout="wide")
+st.set_page_config(page_title="劉星數學教師系統", page_icon="📘", layout="wide")
 # 下拉選單預設提示改中文（Streamlit 預設是英文 Choose options）
 import functools as _ft  # noqa: E402
 for _n in ("multiselect", "selectbox"):
@@ -94,7 +94,7 @@ header, [data-testid="stHeader"] {{background: transparent !important; top: 3rem
 
 
 def top_bar(right: str = ""):
-    st.markdown(f'<div class="ts-bar"><b>跑課教師系統</b><span>{right}</span></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-bar"><b>劉星數學教師系統</b><span>{right}</span></div>', unsafe_allow_html=True)
 
 
 def money(n: int) -> str:
@@ -235,7 +235,7 @@ if st.session_state.pop("new_session", None) and st.session_state.get("session_t
 if st.session_state.uid is None:
     top_bar()
     with st.container(key="ts_login"):
-        st.markdown(f'<h2 style="text-align:center;color:{PRIMARY};margin:0">跑課教師系統</h2>'
+        st.markdown(f'<h2 style="text-align:center;color:{PRIMARY};margin:0">劉星數學教師系統</h2>'
                     '<p style="text-align:center;color:#555">課表・薪資・學生成績・備課</p>', unsafe_allow_html=True)
         with st.form("login"):
             uid = st.text_input("帳號或手機號碼")
@@ -545,7 +545,7 @@ def page_schedule():
         tid = st.selectbox("查看教師", ids, index=default, format_func=lambda i: f"{UBY[i]['name']}（{role_label(UBY[i]['role'])}）")
         target = UBY[tid]
     st.title(f"{target['name']} 的本學期課表")
-    st.caption(f"{sem['name']}：{sem['start']} ～ {sem['end']}｜遇國定假日（含補假）停課，該堂不計薪")
+    st.caption(f"{sem['name']}：{sem['start']} ～ {sem['end']}｜遇國定假日當天停課、不計薪（補假照常上課）")
     if target["user_id"] == me["user_id"]:
         calendar_box()
         staff_ui.my_availability(me, users_doc)
@@ -1088,7 +1088,7 @@ def page_calendar():
                  hide_index=True, width="stretch")
 
     st.subheader("國定假日（停課、不計薪）")
-    st.caption("示範資料依法規與補假規則推算，尚未與人事行政總處公告逐日核對，請以官方行事曆為準。")
+    st.caption("補假、彈性放假列在表中供參考，系統不會因此停課。示範資料依法規推算，尚未與人事行政總處公告逐日核對，請以官方行事曆為準。")
     hdf = pd.DataFrame(sch["holidays"])
     hdf["date"] = pd.to_datetime(hdf["date"]).dt.date
     ed = st.data_editor(hdf, num_rows="dynamic", hide_index=True, width="stretch", key="hol",
@@ -1119,6 +1119,27 @@ def page_salary_all():
     st.metric("全體學期薪資預估", money(int(pv["學期合計"].sum())))
     st.subheader("堂數")
     st.dataframe(df.groupby("教師")[["計薪堂數", "停課", "代出", "代入"]].sum(), width="stretch")
+
+    # 依補習班看總支出：每一堂實際上課（不含停課）的鐘點，算到該班所屬的補習班
+    st.subheader("🏫 各補習班總支出（教師鐘點）")
+    cls_by = {c["id"]: c for c in sch["classes"]}
+    srows = [{"補習班": school_name(cls_by[e["class_id"]]), "月份": f"{e['date']:%Y-%m}", "教師": UBY.get(e["teacher_id"], {"name": e["teacher_id"]})["name"],
+              "金額": e["pay"], "堂數": 1} for e in evs if not e["off"] and e["class_id"] in cls_by]
+    if not srows:
+        st.caption("尚無資料。"); return
+    sdf = pd.DataFrame(srows)
+    spv = sdf.pivot_table(index="補習班", columns="月份", values="金額", aggfunc="sum", fill_value=0)
+    spv["學期合計"] = spv.sum(axis=1)
+    st.dataframe(spv.map(money), width="stretch")
+    k = st.selectbox("看某間補習班的明細", sorted(sdf["補習班"].unique()), key="sal_school")
+    one = sdf[sdf["補習班"] == k]
+    c = st.columns(3)
+    c[0].metric(f"{k}｜學期總支出", money(int(one["金額"].sum())))
+    c[1].metric("本月支出", money(int(one[one["月份"] == TODAY.strftime("%Y-%m")]["金額"].sum())))
+    c[2].metric("上課堂數", int(one["堂數"].sum()))
+    st.dataframe(one.groupby(["教師", "月份"], as_index=False)[["堂數", "金額"]].sum()
+                 .assign(金額=lambda x: x["金額"].map(money)), hide_index=True, width="stretch")
+    st.caption("代課的堂次算在原班級的補習班、金額付給代課老師；停課（含國定假日、補習班停課週）不計。")
 
 
 # ================= 調課代課 =================

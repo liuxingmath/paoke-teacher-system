@@ -241,11 +241,10 @@ def main(remove: bool = False) -> None:
         sch["notifs"].append({**S, "id": f"NS-{uid}-{len(sch['notifs'])}", "user_id": uid, "ts": "2026-11-11T10:00:00",
                               "title": title, "body": body, "page": page, "read": False})
     # 每類只留一個範例（2026-11-11 使用者要求）
-    KEEP = {"changes": {"XS01"}, "reports": {"RS02"}, "notes": {"TS01"}, "group_notes": {"GNS1"}, "groups": {"GS1"},
+    KEEP = {"changes": {"XS01"}, "reports": {"RS02"}, "notes": {"TS01"}, "group_notes": {"GNS1"}, "groups": {"GS1", "GS2", "GS3"},
             "lesson_logs": {"C003|2026-11-09"}}
     for k, ids in KEEP.items():
         sch[k] = [x for x in sch.get(k, []) if not x.get("sample") or x["id"] in ids]
-    sch["messages"] = [x for x in sch["messages"] if not x.get("sample") or x["group_id"] == "GS1"]
     first = next((x["id"] for x in sch["notifs"] if x.get("sample")), None)
     sch["notifs"] = [x for x in sch["notifs"] if not x.get("sample") or x["id"] == first]
     store.save_school(sch)

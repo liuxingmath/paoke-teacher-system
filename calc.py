@@ -4,7 +4,7 @@
 - 一個班級每週固定一個上課日；學期起訖之間每遇到該星期幾就是一堂。
 - 已核准的異動依序套用：
   1. 調課（含補課）：該堂移到新日期／時段，照常計薪（原日期是國定假日也可以補課）。
-  2. 國定假日（含補假）：停課，不計薪。
+  2. 國定假日：當天停課，不計薪；補假、彈性放假照常上課。
   3. 停課：不計薪。
   4. 代課：該堂薪資改算給代課教師（代課鐘點可另訂），原教師記為「代出」。
 - 待審核或被駁回的申請不影響薪資。
@@ -45,7 +45,8 @@ def d(s: str) -> date:
 
 
 def holiday_map(holidays: list[dict]) -> dict[date, str]:
-    return {d(h["date"]): h["name"] for h in holidays}
+    """會停課的國定假日。補習班只停「當天」，補假、彈性放假照常上課（2026-11-11 使用者確認）。"""
+    return {d(h["date"]): h["name"] for h in holidays if "補假" not in h["name"] and "彈性" not in h["name"]}
 
 
 def session_dates(cls: dict, sem: dict) -> list[date]:
