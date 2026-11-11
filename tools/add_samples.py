@@ -242,11 +242,21 @@ def main(remove: bool = False) -> None:
                               "title": title, "body": body, "page": page, "read": False})
     # 每類只留一個範例（2026-11-11 使用者要求）
     KEEP = {"changes": {"XS01"}, "reports": {"RS02"}, "notes": {"TS01"}, "group_notes": {"GNS1"}, "groups": {"GS1", "GS2", "GS3"},
-            "lesson_logs": {"C003|2026-11-09"}}
+            "lesson_logs": {"C003|2026-11-09", "C001|2026-11-10"}}
     for k, ids in KEEP.items():
         sch[k] = [x for x in sch.get(k, []) if not x.get("sample") or x["id"] in ids]
-    first = next((x["id"] for x in sch["notifs"] if x.get("sample")), None)
-    sch["notifs"] = [x for x in sch["notifs"] if not x.get("sample") or x["id"] == first]
+    # 通知：每個帳號各一則（每種身分登入都看得到示範）
+    sch["notifs"] = [x for x in sch["notifs"] if not x.get("sample")]
+    NOTE = {"liu": ("新的講義回報待審核", "（範例）國一講義 第 2 頁：錯字", "📮 講義回報"),
+            "ru": ("新的調課申請待審核", "（範例）明星｜12/05 高三數學 → 12/06 13:30–16:30", "🔁 調課代課"),
+            "kai": ("新的代課申請待審核", "（範例）鎮星｜12/04 高一數學 找明星老師代課", "🔁 調課代課"),
+            "ming": ("您被指派代課", "（範例）12/04 19:00–21:00 正典｜高一數學（鎮星的課）", "📅 我的課表與薪資"),
+            "zhen": ("代課申請已核准", "（範例）12/04 高一數學 找明星老師代課", "🔁 調課代課"),
+            "admin": ("忘記密碼申請", "（範例）曉星（示範）申請重設密碼", "🔐 系統管理（權限）")}
+    for u in [x["user_id"] for x in store.load_users()["users"]]:
+        t, b, pg = NOTE.get(u, ("補習班停課", "（範例）上陞｜11/23～11/29｜段考週", "📅 我的課表與薪資"))
+        sch["notifs"].append({**S, "id": f"NS-{u}", "user_id": u, "ts": "2026-11-11T10:00:00",
+                              "title": t, "body": b, "page": pg, "read": False})
     store.save_school(sch)
     print("已加入範例（每類一個）：調課代課、講義回報、教學筆記、群組（含對話）、記事本、課後日誌、通知、停課週、進度預排各 1")
 

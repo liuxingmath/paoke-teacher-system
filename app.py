@@ -516,6 +516,21 @@ def page_today():
 
     if not (has(me, "roster_own") or has(me, "roster_all")):
         return
+    if has(me, "roster_all"):  # 主管：看全團隊最近的課後日誌
+        recent = sorted(sch.get("lesson_logs", []), key=lambda x: x.get("ts", ""), reverse=True)[:5]
+        cls_all = {c["id"]: c for c in sch["classes"]}
+        with st.expander(f"📚 團隊最近的課後日誌（{len(recent)}）"):
+            if not recent:
+                st.caption("還沒有老師填寫日誌。")
+            for r in recent:
+                c = cls_all.get(r["class_id"])
+                if not c:
+                    continue
+                st.markdown(f"**{r['date'][5:].replace('-', '/')}　{school_name(c)}｜{c['grade']}{c['subject']}**　"
+                            f"<small>{UBY.get(r.get('teacher_id'), {'name': ''})['name']} 老師</small>", unsafe_allow_html=True)
+                st.caption("　".join(x for x in [f"📖 {r.get('progress', '')}" if r.get("progress") else "",
+                                                 f"📝 {r.get('homework', '')}" if r.get("homework") else "",
+                                                 f"💬 {r.get('situation', '')}" if r.get("situation") else ""] if x))
     if has(me, "roster_own") or has(me, "roster_all"):
         if st.button("✏️ 登記成績（段考／小考）", key="td_scores", width="stretch"):
             st.session_state["nav_to"] = "🧑‍🎓 班級學生與成績"; st.rerun()
