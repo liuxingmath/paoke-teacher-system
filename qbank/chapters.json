@@ -1,0 +1,4995 @@
+{
+ "spec_version": "1.0",
+ "generated_from": "翰林題庫 115 上學期版分類資料（只含章節，不含題目）",
+ "grades": [
+  {
+   "key": "國一上",
+   "stage": "國中",
+   "grade": "國一",
+   "term": "上",
+   "hanlin_volume": "第一冊",
+   "chapters": [
+    {
+     "code": "國一上/1",
+     "no": 1,
+     "name": "數與數線",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "389112"
+     ],
+     "sections": [
+      {
+       "code": "國一上/1/1",
+       "name": "正數與負數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389113"
+       ],
+       "knowledge": [
+        {
+         "name": "認識負數",
+         "hanlin_section_id": "389114"
+        },
+        {
+         "name": "數線",
+         "hanlin_section_id": "389115"
+        },
+        {
+         "name": "數的大小",
+         "hanlin_section_id": "389116"
+        },
+        {
+         "name": "相反數",
+         "hanlin_section_id": "389117"
+        },
+        {
+         "name": "絕對值",
+         "hanlin_section_id": "389118"
+        }
+       ]
+      },
+      {
+       "code": "國一上/1/2",
+       "name": "正負數的加減",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389119"
+       ],
+       "knowledge": [
+        {
+         "name": "正負數的加法",
+         "hanlin_section_id": "389120"
+        },
+        {
+         "name": "正負數的減法",
+         "hanlin_section_id": "389121"
+        },
+        {
+         "name": "正負數加減混合運算",
+         "hanlin_section_id": "389122"
+        },
+        {
+         "name": "數線上兩點間的距離",
+         "hanlin_section_id": "389123"
+        }
+       ]
+      },
+      {
+       "code": "國一上/1/3",
+       "name": "正負數的乘除",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389124"
+       ],
+       "knowledge": [
+        {
+         "name": "正負數的乘法",
+         "hanlin_section_id": "389125"
+        },
+        {
+         "name": "正負數的除法",
+         "hanlin_section_id": "389126"
+        },
+        {
+         "name": "正負數的四則運算",
+         "hanlin_section_id": "389127"
+        }
+       ]
+      },
+      {
+       "code": "國一上/1/4",
+       "name": "指數記法與科學記號",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389128"
+       ],
+       "knowledge": [
+        {
+         "name": "指數記法",
+         "hanlin_section_id": "389129"
+        },
+        {
+         "name": "科學記號",
+         "hanlin_section_id": "389130"
+        }
+       ]
+      },
+      {
+       "code": "國一上/1/5",
+       "name": "◎第一章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389156"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一上/2",
+     "no": 2,
+     "name": "標準分解式與分數運算",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "389131"
+     ],
+     "sections": [
+      {
+       "code": "國一上/2/1",
+       "name": "質因數分解",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389132"
+       ],
+       "knowledge": [
+        {
+         "name": "因數與倍數",
+         "hanlin_section_id": "389133"
+        },
+        {
+         "name": "質數與合數",
+         "hanlin_section_id": "389134"
+        },
+        {
+         "name": "標準分解式",
+         "hanlin_section_id": "389135"
+        }
+       ]
+      },
+      {
+       "code": "國一上/2/2",
+       "name": "最大公因數與最小公倍數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389136"
+       ],
+       "knowledge": [
+        {
+         "name": "最大公因數",
+         "hanlin_section_id": "389137"
+        },
+        {
+         "name": "最小公倍數",
+         "hanlin_section_id": "389138"
+        }
+       ]
+      },
+      {
+       "code": "國一上/2/3",
+       "name": "分數的四則運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389139"
+       ],
+       "knowledge": [
+        {
+         "name": "等值分數",
+         "hanlin_section_id": "389140"
+        },
+        {
+         "name": "正負分數的加法與減法",
+         "hanlin_section_id": "389141"
+        },
+        {
+         "name": "正負分數的乘法",
+         "hanlin_section_id": "389142"
+        },
+        {
+         "name": "正負分數的除法",
+         "hanlin_section_id": "389143"
+        },
+        {
+         "name": "正負分數的四則運算",
+         "hanlin_section_id": "389144"
+        }
+       ]
+      },
+      {
+       "code": "國一上/2/4",
+       "name": "指數律",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389145"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一上/2/5",
+       "name": "◎第二章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389157"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一上/3",
+     "no": 3,
+     "name": "一元一次方程式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "389146"
+     ],
+     "sections": [
+      {
+       "code": "國一上/3/1",
+       "name": "式子的運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389147"
+       ],
+       "knowledge": [
+        {
+         "name": "以符號代表數",
+         "hanlin_section_id": "389148"
+        },
+        {
+         "name": "式子的值",
+         "hanlin_section_id": "389149"
+        },
+        {
+         "name": "式子的化簡",
+         "hanlin_section_id": "389150"
+        }
+       ]
+      },
+      {
+       "code": "國一上/3/2",
+       "name": "解一元一次方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389151"
+       ],
+       "knowledge": [
+        {
+         "name": "認識一元一次方程式",
+         "hanlin_section_id": "389152"
+        },
+        {
+         "name": "等量公理與移項法則",
+         "hanlin_section_id": "389153"
+        }
+       ]
+      },
+      {
+       "code": "國一上/3/3",
+       "name": "應用問題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389154"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一上/3/4",
+       "name": "◎第三章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389158"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一上/素養專區",
+     "no": null,
+     "name": "素養題專區",
+     "kind": "素養專區",
+     "hanlin_section_ids": [
+      "389155"
+     ],
+     "sections": [
+      {
+       "code": "國一上/素養專區/素養專區",
+       "name": "※第一次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "389159"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一上/素養專區/素養專區",
+       "name": "※第二次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "389160"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一上/素養專區/素養專區",
+       "name": "※第三次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "389161"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "國一下",
+   "stage": "國中",
+   "grade": "國一",
+   "term": "下",
+   "hanlin_volume": "第二冊",
+   "chapters": [
+    {
+     "code": "國一下/1",
+     "no": 1,
+     "name": "二元一次聯立方程式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358764"
+     ],
+     "sections": [
+      {
+       "code": "國一下/1/1",
+       "name": "二元一次方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358765"
+       ],
+       "knowledge": [
+        {
+         "name": "二元一次式",
+         "hanlin_section_id": "358766"
+        },
+        {
+         "name": "二元一次式的化簡",
+         "hanlin_section_id": "358767"
+        },
+        {
+         "name": "二元一次方程式",
+         "hanlin_section_id": "358768"
+        }
+       ]
+      },
+      {
+       "code": "國一下/1/2",
+       "name": "解二元一次聯立方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358769"
+       ],
+       "knowledge": [
+        {
+         "name": "二元一次聯立方程式及其解的意義",
+         "hanlin_section_id": "358770"
+        },
+        {
+         "name": "代入消去法",
+         "hanlin_section_id": "358771"
+        },
+        {
+         "name": "加減消去法",
+         "hanlin_section_id": "358772"
+        }
+       ]
+      },
+      {
+       "code": "國一下/1/3",
+       "name": "應用問題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358773"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一下/1/4",
+       "name": "◎第一章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358814"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一下/2",
+     "no": 2,
+     "name": "直角坐標與二元一次方程式的圖形",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358774"
+     ],
+     "sections": [
+      {
+       "code": "國一下/2/1",
+       "name": "直角坐標平面",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358775"
+       ],
+       "knowledge": [
+        {
+         "name": "平面位置的描述",
+         "hanlin_section_id": "358815"
+        },
+        {
+         "name": "直角坐標",
+         "hanlin_section_id": "358776"
+        },
+        {
+         "name": "象限",
+         "hanlin_section_id": "358777"
+        }
+       ]
+      },
+      {
+       "code": "國一下/2/2",
+       "name": "二元一次方程式的圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358778"
+       ],
+       "knowledge": [
+        {
+         "name": "ax+by=c 的解轉換成圖形",
+         "hanlin_section_id": "358816"
+        },
+        {
+         "name": "ax+by=c 的圖形",
+         "hanlin_section_id": "358779"
+        },
+        {
+         "name": "y=k 的圖形",
+         "hanlin_section_id": "358780"
+        },
+        {
+         "name": "x=h 的圖形",
+         "hanlin_section_id": "358781"
+        },
+        {
+         "name": "求二元一次方程式",
+         "hanlin_section_id": "358782"
+        },
+        {
+         "name": "二元一次聯立方程式的圖形",
+         "hanlin_section_id": "358783"
+        }
+       ]
+      },
+      {
+       "code": "國一下/2/3",
+       "name": "◎第二章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358817"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一下/3",
+     "no": 3,
+     "name": "比例",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358784"
+     ],
+     "sections": [
+      {
+       "code": "國一下/3/1",
+       "name": "比例式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358785"
+       ],
+       "knowledge": [
+        {
+         "name": "比與比值",
+         "hanlin_section_id": "358786"
+        },
+        {
+         "name": "比例式",
+         "hanlin_section_id": "358787"
+        },
+        {
+         "name": "應用問題",
+         "hanlin_section_id": "358788"
+        }
+       ]
+      },
+      {
+       "code": "國一下/3/2",
+       "name": "正比與反比",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358789"
+       ],
+       "knowledge": [
+        {
+         "name": "正比",
+         "hanlin_section_id": "358790"
+        },
+        {
+         "name": "反比",
+         "hanlin_section_id": "358791"
+        }
+       ]
+      },
+      {
+       "code": "國一下/3/3",
+       "name": "◎第三章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358818"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一下/4",
+     "no": 4,
+     "name": "一元一次不等式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358792"
+     ],
+     "sections": [
+      {
+       "code": "國一下/4/1",
+       "name": "一元一次不等式的解及圖示",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358793"
+       ],
+       "knowledge": [
+        {
+         "name": "認識一元一次不等式",
+         "hanlin_section_id": "358794"
+        },
+        {
+         "name": "一元一次不等式的解",
+         "hanlin_section_id": "358819"
+        },
+        {
+         "name": "一元一次不等式解的圖示法",
+         "hanlin_section_id": "358795"
+        }
+       ]
+      },
+      {
+       "code": "國一下/4/2",
+       "name": "解一元一次不等式及其應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358796"
+       ],
+       "knowledge": [
+        {
+         "name": "解一元一次不等式",
+         "hanlin_section_id": "358797"
+        },
+        {
+         "name": "一元一次不等式的應用",
+         "hanlin_section_id": "358798"
+        }
+       ]
+      },
+      {
+       "code": "國一下/4/3",
+       "name": "◎第四章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358820"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一下/5",
+     "no": 5,
+     "name": "統計圖表與統計數據",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358799"
+     ],
+     "sections": [
+      {
+       "code": "國一下/5/1",
+       "name": "5_統計圖表與統計數據",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358800"
+       ],
+       "knowledge": [
+        {
+         "name": "生活中的統計圖表",
+         "hanlin_section_id": "358801"
+        },
+        {
+         "name": "列聯表",
+         "hanlin_section_id": "358802"
+        },
+        {
+         "name": "次數分配與直方圖、折線圖",
+         "hanlin_section_id": "358803"
+        },
+        {
+         "name": "平均數",
+         "hanlin_section_id": "358804"
+        },
+        {
+         "name": "中位數",
+         "hanlin_section_id": "358805"
+        },
+        {
+         "name": "眾數",
+         "hanlin_section_id": "358806"
+        }
+       ]
+      },
+      {
+       "code": "國一下/5/2",
+       "name": "◎第五章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358821"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一下/6",
+     "no": 6,
+     "name": "線對稱與三視圖",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358807"
+     ],
+     "sections": [
+      {
+       "code": "國一下/6/1",
+       "name": "6_線對稱與三視圖",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358808"
+       ],
+       "knowledge": [
+        {
+         "name": "簡單圖形與其符號",
+         "hanlin_section_id": "358809"
+        },
+        {
+         "name": "垂直與平分",
+         "hanlin_section_id": "358810"
+        },
+        {
+         "name": "線對稱",
+         "hanlin_section_id": "358811"
+        },
+        {
+         "name": "三視圖",
+         "hanlin_section_id": "358812"
+        }
+       ]
+      },
+      {
+       "code": "國一下/6/2",
+       "name": "◎第六章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358822"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國一下/素養專區",
+     "no": null,
+     "name": "素養題專區",
+     "kind": "素養專區",
+     "hanlin_section_ids": [
+      "358813"
+     ],
+     "sections": [
+      {
+       "code": "國一下/素養專區/素養專區",
+       "name": "※第一次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "358823"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一下/素養專區/素養專區",
+       "name": "※第二次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "358824"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國一下/素養專區/素養專區",
+       "name": "※第三次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "358825"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "國二上",
+   "stage": "國中",
+   "grade": "國二",
+   "term": "上",
+   "hanlin_volume": "第三冊",
+   "chapters": [
+    {
+     "code": "國二上/1",
+     "no": 1,
+     "name": "乘法公式與多項式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "390253"
+     ],
+     "sections": [
+      {
+       "code": "國二上/1/1",
+       "name": "乘法公式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390254"
+       ],
+       "knowledge": [
+        {
+         "name": "分配律",
+         "hanlin_section_id": "390255"
+        },
+        {
+         "name": "和的平方公式",
+         "hanlin_section_id": "390256"
+        },
+        {
+         "name": "差的平方公式",
+         "hanlin_section_id": "390257"
+        },
+        {
+         "name": "平方差公式",
+         "hanlin_section_id": "390258"
+        }
+       ]
+      },
+      {
+       "code": "國二上/1/2",
+       "name": "多項式的加減",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390259"
+       ],
+       "knowledge": [
+        {
+         "name": "多項式",
+         "hanlin_section_id": "390260"
+        },
+        {
+         "name": "多項式的加法",
+         "hanlin_section_id": "390261"
+        },
+        {
+         "name": "多項式的減法",
+         "hanlin_section_id": "390262"
+        }
+       ]
+      },
+      {
+       "code": "國二上/1/3",
+       "name": "多項式的乘除",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390263"
+       ],
+       "knowledge": [
+        {
+         "name": "多項式的乘法",
+         "hanlin_section_id": "390264"
+        },
+        {
+         "name": "多項式的除法",
+         "hanlin_section_id": "390265"
+        }
+       ]
+      },
+      {
+       "code": "國二上/1/4",
+       "name": "◎第一章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390304"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二上/2",
+     "no": 2,
+     "name": "平方根與畢氏定理",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "390266"
+     ],
+     "sections": [
+      {
+       "code": "國二上/2/1",
+       "name": "平方根的意義",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390267"
+       ],
+       "knowledge": [
+        {
+         "name": "根號",
+         "hanlin_section_id": "390268"
+        },
+        {
+         "name": "根號a平方的值",
+         "hanlin_section_id": "390269"
+        },
+        {
+         "name": "根號a的近似值",
+         "hanlin_section_id": "390270"
+        },
+        {
+         "name": "平方根的意義",
+         "hanlin_section_id": "390271"
+        }
+       ]
+      },
+      {
+       "code": "國二上/2/2",
+       "name": "根式的運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390272"
+       ],
+       "knowledge": [
+        {
+         "name": "根式的表示",
+         "hanlin_section_id": "390273"
+        },
+        {
+         "name": "根式的乘法",
+         "hanlin_section_id": "390274"
+        },
+        {
+         "name": "根式的除法",
+         "hanlin_section_id": "390275"
+        },
+        {
+         "name": "根式的加減",
+         "hanlin_section_id": "390276"
+        },
+        {
+         "name": "根式的四則運算",
+         "hanlin_section_id": "390277"
+        }
+       ]
+      },
+      {
+       "code": "國二上/2/3",
+       "name": "畢氏定理",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390278"
+       ],
+       "knowledge": [
+        {
+         "name": "畢氏定理",
+         "hanlin_section_id": "390279"
+        },
+        {
+         "name": "平面上兩點的距離",
+         "hanlin_section_id": "390280"
+        }
+       ]
+      },
+      {
+       "code": "國二上/2/4",
+       "name": "◎第二章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390305"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二上/3",
+     "no": 3,
+     "name": "因式分解",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "390281"
+     ],
+     "sections": [
+      {
+       "code": "國二上/3/1",
+       "name": "提公因式與乘法公式作因式分解",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390282"
+       ],
+       "knowledge": [
+        {
+         "name": "因式與倍式",
+         "hanlin_section_id": "390283"
+        },
+        {
+         "name": "提公因式法",
+         "hanlin_section_id": "390284"
+        },
+        {
+         "name": "利用乘法公式因式分解",
+         "hanlin_section_id": "390285"
+        }
+       ]
+      },
+      {
+       "code": "國二上/3/2",
+       "name": "利用十字交乘法因式分解",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390286"
+       ],
+       "knowledge": [
+        {
+         "name": "二式項係數為1的十字交乘法",
+         "hanlin_section_id": "390287"
+        },
+        {
+         "name": "二式項係數不為1的十字交乘法",
+         "hanlin_section_id": "390288"
+        }
+       ]
+      },
+      {
+       "code": "國二上/3/3",
+       "name": "◎第三章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390306"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二上/4",
+     "no": 4,
+     "name": "一元二次方程式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "390289"
+     ],
+     "sections": [
+      {
+       "code": "國二上/4/1",
+       "name": "因式分解法解一元二次方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390290"
+       ],
+       "knowledge": [
+        {
+         "name": "一元二次方程式的意義",
+         "hanlin_section_id": "390291"
+        },
+        {
+         "name": "因式分解法解一元二次方程式",
+         "hanlin_section_id": "390292"
+        }
+       ]
+      },
+      {
+       "code": "國二上/4/2",
+       "name": "配方法與公式解",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390293"
+       ],
+       "knowledge": [
+        {
+         "name": "平方根解法",
+         "hanlin_section_id": "390294"
+        },
+        {
+         "name": "配方法解一元二次方程式",
+         "hanlin_section_id": "390295"
+        },
+        {
+         "name": "一元二次方程式的公式解",
+         "hanlin_section_id": "390296"
+        }
+       ]
+      },
+      {
+       "code": "國二上/4/3",
+       "name": "應用問題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390297"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國二上/4/4",
+       "name": "◎第四章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390307"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二上/5",
+     "no": 5,
+     "name": "統計資料處理",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "390298"
+     ],
+     "sections": [
+      {
+       "code": "國二上/5/1",
+       "name": "5_統計資料處理",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "390299"
+       ],
+       "knowledge": [
+        {
+         "name": "相對次數分配表與折線圖",
+         "hanlin_section_id": "390300"
+        },
+        {
+         "name": "累積次數分配表與折線圖",
+         "hanlin_section_id": "390301"
+        },
+        {
+         "name": "累積相對次數分配表與折線圖",
+         "hanlin_section_id": "390302"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "國二上/素養專區",
+     "no": null,
+     "name": "素養題專區",
+     "kind": "素養專區",
+     "hanlin_section_ids": [
+      "390303"
+     ],
+     "sections": [
+      {
+       "code": "國二上/素養專區/素養專區",
+       "name": "※第一次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "390308"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國二上/素養專區/素養專區",
+       "name": "※第二次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "390309"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國二上/素養專區/素養專區",
+       "name": "※第三次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "390310"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "國二下",
+   "stage": "國中",
+   "grade": "國二",
+   "term": "下",
+   "hanlin_volume": "第四冊",
+   "chapters": [
+    {
+     "code": "國二下/1",
+     "no": 1,
+     "name": "數列與級數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "360326"
+     ],
+     "sections": [
+      {
+       "code": "國二下/1/1",
+       "name": "認識數列與等差數列",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360327"
+       ],
+       "knowledge": [
+        {
+         "name": "認識數列",
+         "hanlin_section_id": "360328"
+        },
+        {
+         "name": "等差數列",
+         "hanlin_section_id": "360329"
+        },
+        {
+         "name": "等差中項",
+         "hanlin_section_id": "360330"
+        }
+       ]
+      },
+      {
+       "code": "國二下/1/2",
+       "name": "等差級數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360331"
+       ],
+       "knowledge": [
+        {
+         "name": "等差級數的和",
+         "hanlin_section_id": "360332"
+        },
+        {
+         "name": "等差級數和的公式",
+         "hanlin_section_id": "360333"
+        }
+       ]
+      },
+      {
+       "code": "國二下/1/3",
+       "name": "等比數列",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360334"
+       ],
+       "knowledge": [
+        {
+         "name": "等比數列",
+         "hanlin_section_id": "360335"
+        },
+        {
+         "name": "等比中項",
+         "hanlin_section_id": "360336"
+        }
+       ]
+      },
+      {
+       "code": "國二下/1/4",
+       "name": "◎第1章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360379"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二下/2",
+     "no": 2,
+     "name": "線型函數與其圖形",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "360337"
+     ],
+     "sections": [
+      {
+       "code": "國二下/2/1",
+       "name": "2_線型函數與其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360338"
+       ],
+       "knowledge": [
+        {
+         "name": "認識函數",
+         "hanlin_section_id": "360339"
+        },
+        {
+         "name": "函數值",
+         "hanlin_section_id": "360340"
+        },
+        {
+         "name": "一次函數與常數函數",
+         "hanlin_section_id": "360341"
+        },
+        {
+         "name": "函數圖形與應用",
+         "hanlin_section_id": "360342"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "國二下/3",
+     "no": 3,
+     "name": "三角形的基本性質",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "360343"
+     ],
+     "sections": [
+      {
+       "code": "國二下/3/1",
+       "name": "內角與外角",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360344"
+       ],
+       "knowledge": [
+        {
+         "name": "角",
+         "hanlin_section_id": "360345"
+        },
+        {
+         "name": "三角形的內角與外角",
+         "hanlin_section_id": "360346"
+        },
+        {
+         "name": "多邊形的內角與外角",
+         "hanlin_section_id": "360347"
+        }
+       ]
+      },
+      {
+       "code": "國二下/3/2",
+       "name": "基本的尺規作圖",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360348"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國二下/3/3",
+       "name": "三角形的全等性質",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360349"
+       ],
+       "knowledge": [
+        {
+         "name": "全等多邊形",
+         "hanlin_section_id": "360350"
+        },
+        {
+         "name": "三角形的全等性質",
+         "hanlin_section_id": "360351"
+        },
+        {
+         "name": "全等三角形性質的應用",
+         "hanlin_section_id": "360352"
+        }
+       ]
+      },
+      {
+       "code": "國二下/3/4",
+       "name": "中垂線與角平分線性質",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360353"
+       ],
+       "knowledge": [
+        {
+         "name": "中垂線",
+         "hanlin_section_id": "360354"
+        },
+        {
+         "name": "角平分線",
+         "hanlin_section_id": "360355"
+        },
+        {
+         "name": "特殊三角形的邊長與面積",
+         "hanlin_section_id": "360356"
+        }
+       ]
+      },
+      {
+       "code": "國二下/3/5",
+       "name": "三角形的邊角關係",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360357"
+       ],
+       "knowledge": [
+        {
+         "name": "三角形三邊長的關係",
+         "hanlin_section_id": "360358"
+        },
+        {
+         "name": "三角形的外角與內對角的大小關係",
+         "hanlin_section_id": "360359"
+        },
+        {
+         "name": "大邊對大角",
+         "hanlin_section_id": "360360"
+        },
+        {
+         "name": "大角對大邊",
+         "hanlin_section_id": "360361"
+        },
+        {
+         "name": "樞紐定理",
+         "hanlin_section_id": "360362"
+        }
+       ]
+      },
+      {
+       "code": "國二下/3/6",
+       "name": "◎第3章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360380"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二下/4",
+     "no": 4,
+     "name": "平行與四邊形",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "360363"
+     ],
+     "sections": [
+      {
+       "code": "國二下/4/1",
+       "name": "平行線與截角性質",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360364"
+       ],
+       "knowledge": [
+        {
+         "name": "平行線的意義",
+         "hanlin_section_id": "360365"
+        },
+        {
+         "name": "截線與截角",
+         "hanlin_section_id": "360366"
+        },
+        {
+         "name": "平行線的判別",
+         "hanlin_section_id": "360367"
+        },
+        {
+         "name": "平行線性質的應用",
+         "hanlin_section_id": "360368"
+        }
+       ]
+      },
+      {
+       "code": "國二下/4/2",
+       "name": "平行四邊形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360369"
+       ],
+       "knowledge": [
+        {
+         "name": "平行四邊形的性質",
+         "hanlin_section_id": "360370"
+        },
+        {
+         "name": "平行四邊形的判別",
+         "hanlin_section_id": "360371"
+        }
+       ]
+      },
+      {
+       "code": "國二下/4/3",
+       "name": "特殊四邊形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360372"
+       ],
+       "knowledge": [
+        {
+         "name": "箏形",
+         "hanlin_section_id": "360373"
+        },
+        {
+         "name": "菱形",
+         "hanlin_section_id": "360374"
+        },
+        {
+         "name": "長方形（矩形）",
+         "hanlin_section_id": "360375"
+        },
+        {
+         "name": "正方形",
+         "hanlin_section_id": "360376"
+        },
+        {
+         "name": "梯形",
+         "hanlin_section_id": "360377"
+        }
+       ]
+      },
+      {
+       "code": "國二下/4/4",
+       "name": "◎第4章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "360381"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國二下/素養專區",
+     "no": null,
+     "name": "素養題專區",
+     "kind": "素養專區",
+     "hanlin_section_ids": [
+      "360378"
+     ],
+     "sections": [
+      {
+       "code": "國二下/素養專區/素養專區",
+       "name": "※第一次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "360382"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國二下/素養專區/素養專區",
+       "name": "※第二次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "360383"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國二下/素養專區/素養專區",
+       "name": "※第三次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "360384"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "國三上",
+   "stage": "國中",
+   "grade": "國三",
+   "term": "上",
+   "hanlin_volume": "第五冊",
+   "chapters": [
+    {
+     "code": "國三上/1",
+     "no": 1,
+     "name": "相似形與三角比",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "389204"
+     ],
+     "sections": [
+      {
+       "code": "國三上/1/1",
+       "name": "連比",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389205"
+       ],
+       "knowledge": [
+        {
+         "name": "連比例",
+         "hanlin_section_id": "389206"
+        },
+        {
+         "name": "連比例式的應用",
+         "hanlin_section_id": "389207"
+        }
+       ]
+      },
+      {
+       "code": "國三上/1/2",
+       "name": "比例線段",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389208"
+       ],
+       "knowledge": [
+        {
+         "name": "等高三角形",
+         "hanlin_section_id": "389209"
+        },
+        {
+         "name": "平行線截比例線段",
+         "hanlin_section_id": "389239"
+        },
+        {
+         "name": "利用比例線段判別平行",
+         "hanlin_section_id": "389210"
+        },
+        {
+         "name": "三角形兩邊中點連線段性質",
+         "hanlin_section_id": "389211"
+        }
+       ]
+      },
+      {
+       "code": "國三上/1/3",
+       "name": "相似多邊形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389212"
+       ],
+       "knowledge": [
+        {
+         "name": "圖形的縮放",
+         "hanlin_section_id": "389213"
+        },
+        {
+         "name": "相似多邊形",
+         "hanlin_section_id": "389214"
+        },
+        {
+         "name": "三角形的相似性質",
+         "hanlin_section_id": "389215"
+        }
+       ]
+      },
+      {
+       "code": "國三上/1/4",
+       "name": "相似三角形的應用與三角比",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389216"
+       ],
+       "knowledge": [
+        {
+         "name": "相似三角形的比例關係",
+         "hanlin_section_id": "389217"
+        },
+        {
+         "name": "簡易測量",
+         "hanlin_section_id": "389218"
+        },
+        {
+         "name": "三角比",
+         "hanlin_section_id": "389219"
+        }
+       ]
+      },
+      {
+       "code": "國三上/1/5",
+       "name": "◎第一章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389240"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國三上/2",
+     "no": 2,
+     "name": "圓形",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "389220"
+     ],
+     "sections": [
+      {
+       "code": "國三上/2/1",
+       "name": "點、線、圓",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389221"
+       ],
+       "knowledge": [
+        {
+         "name": "圓、圓弧長與扇形",
+         "hanlin_section_id": "389222"
+        },
+        {
+         "name": "點與圓的位置關係",
+         "hanlin_section_id": "389223"
+        },
+        {
+         "name": "直線與圓的位置關係",
+         "hanlin_section_id": "389224"
+        }
+       ]
+      },
+      {
+       "code": "國三上/2/2",
+       "name": "圓心角與圓周角",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389225"
+       ],
+       "knowledge": [
+        {
+         "name": "圓心角與弧的度數",
+         "hanlin_section_id": "389226"
+        },
+        {
+         "name": "圓周角及其所對的弧",
+         "hanlin_section_id": "389227"
+        },
+        {
+         "name": "圓內接四邊形",
+         "hanlin_section_id": "389228"
+        }
+       ]
+      },
+      {
+       "code": "國三上/2/3",
+       "name": "◎第二章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389241"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國三上/3",
+     "no": 3,
+     "name": "推理證明與三角形的心",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "389229"
+     ],
+     "sections": [
+      {
+       "code": "國三上/3/1",
+       "name": "推理證明",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389230"
+       ],
+       "knowledge": [
+        {
+         "name": "幾何證明",
+         "hanlin_section_id": "389231"
+        },
+        {
+         "name": "輔助線",
+         "hanlin_section_id": "389232"
+        },
+        {
+         "name": "代數證明",
+         "hanlin_section_id": "389233"
+        }
+       ]
+      },
+      {
+       "code": "國三上/3/2",
+       "name": "三角形的外心、內心與重心",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389234"
+       ],
+       "knowledge": [
+        {
+         "name": "外心",
+         "hanlin_section_id": "389235"
+        },
+        {
+         "name": "內心",
+         "hanlin_section_id": "389236"
+        },
+        {
+         "name": "重心",
+         "hanlin_section_id": "389237"
+        }
+       ]
+      },
+      {
+       "code": "國三上/3/3",
+       "name": "◎第三章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "389242"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國三上/素養專區",
+     "no": null,
+     "name": "素養題專區",
+     "kind": "素養專區",
+     "hanlin_section_ids": [
+      "389238"
+     ],
+     "sections": [
+      {
+       "code": "國三上/素養專區/素養專區",
+       "name": "※第一次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "389243"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國三上/素養專區/素養專區",
+       "name": "※第二次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "389244"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國三上/素養專區/素養專區",
+       "name": "※第三次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "389245"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "國三下",
+   "stage": "國中",
+   "grade": "國三",
+   "term": "下",
+   "hanlin_volume": "第六冊",
+   "chapters": [
+    {
+     "code": "國三下/1",
+     "no": 1,
+     "name": "二次函數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358734"
+     ],
+     "sections": [
+      {
+       "code": "國三下/1/1",
+       "name": "基本二次函數圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358735"
+       ],
+       "knowledge": [
+        {
+         "name": "認識二次函數",
+         "hanlin_section_id": "358736"
+        },
+        {
+         "name": "y=ax² 的圖形",
+         "hanlin_section_id": "358737"
+        }
+       ]
+      },
+      {
+       "code": "國三下/1/2",
+       "name": "二次函數圖形與最大值、最小值",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358738"
+       ],
+       "knowledge": [
+        {
+         "name": "y=ax²+k 的圖形",
+         "hanlin_section_id": "358739"
+        },
+        {
+         "name": "y=a(x-h)² 的圖形",
+         "hanlin_section_id": "358740"
+        },
+        {
+         "name": "y=a(x-h)²+k 的圖形",
+         "hanlin_section_id": "358741"
+        },
+        {
+         "name": "二次函數的最大值或最小值",
+         "hanlin_section_id": "358742"
+        }
+       ]
+      },
+      {
+       "code": "國三下/1/3",
+       "name": "◎第一章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358759"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國三下/2",
+     "no": 2,
+     "name": "統計與機率",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358743"
+     ],
+     "sections": [
+      {
+       "code": "國三下/2/1",
+       "name": "四分位數與盒狀圖",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358744"
+       ],
+       "knowledge": [
+        {
+         "name": "四分位數",
+         "hanlin_section_id": "358745"
+        },
+        {
+         "name": "盒狀圖",
+         "hanlin_section_id": "358746"
+        }
+       ]
+      },
+      {
+       "code": "國三下/2/2",
+       "name": "機率",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358747"
+       ],
+       "knowledge": [
+        {
+         "name": "試驗與機率",
+         "hanlin_section_id": "358748"
+        },
+        {
+         "name": "樹狀圖",
+         "hanlin_section_id": "358749"
+        }
+       ]
+      },
+      {
+       "code": "國三下/2/3",
+       "name": "◎第二章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358760"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國三下/3",
+     "no": 3,
+     "name": "立體圖形",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "358750"
+     ],
+     "sections": [
+      {
+       "code": "國三下/3/1",
+       "name": "角柱與圓柱",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358751"
+       ],
+       "knowledge": [
+        {
+         "name": "空間中的線與平面",
+         "hanlin_section_id": "358752"
+        },
+        {
+         "name": "角柱",
+         "hanlin_section_id": "358753"
+        },
+        {
+         "name": "圓柱",
+         "hanlin_section_id": "358754"
+        }
+       ]
+      },
+      {
+       "code": "國三下/3/2",
+       "name": "角錐與圓錐",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358755"
+       ],
+       "knowledge": [
+        {
+         "name": "角椎",
+         "hanlin_section_id": "358756"
+        },
+        {
+         "name": "圓錐",
+         "hanlin_section_id": "358757"
+        }
+       ]
+      },
+      {
+       "code": "國三下/3/3",
+       "name": "◎第三章_總習題",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "358761"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "國三下/素養專區",
+     "no": null,
+     "name": "素養題專區",
+     "kind": "素養專區",
+     "hanlin_section_ids": [
+      "358758"
+     ],
+     "sections": [
+      {
+       "code": "國三下/素養專區/素養專區",
+       "name": "※第一次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "358762"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "國三下/素養專區/素養專區",
+       "name": "※第二次段考_素養題專區",
+       "kind": "素養專區",
+       "hanlin_section_ids": [
+        "358763"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高一上",
+   "stage": "高中",
+   "grade": "高一",
+   "term": "上",
+   "hanlin_volume": "第一冊",
+   "chapters": [
+    {
+     "code": "高一上/1",
+     "no": 1,
+     "name": "數與式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "383730"
+     ],
+     "sections": [
+      {
+       "code": "高一上/1/1",
+       "name": "數與數線",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383731"
+       ],
+       "knowledge": [
+        {
+         "name": "有理數",
+         "hanlin_section_id": "383732"
+        },
+        {
+         "name": "無理數",
+         "hanlin_section_id": "383733"
+        },
+        {
+         "name": "實數",
+         "hanlin_section_id": "383734"
+        },
+        {
+         "name": "分點公式",
+         "hanlin_section_id": "383735"
+        },
+        {
+         "name": "區間的表示法",
+         "hanlin_section_id": "383736"
+        },
+        {
+         "name": "絕對值的應用",
+         "hanlin_section_id": "383737"
+        }
+       ]
+      },
+      {
+       "code": "高一上/1/2",
+       "name": "式的運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383738"
+       ],
+       "knowledge": [
+        {
+         "name": "乘法公式",
+         "hanlin_section_id": "383739"
+        },
+        {
+         "name": "分式的運算",
+         "hanlin_section_id": "383740"
+        },
+        {
+         "name": "根式的運算",
+         "hanlin_section_id": "383741"
+        },
+        {
+         "name": "算幾不等式",
+         "hanlin_section_id": "383742"
+        }
+       ]
+      },
+      {
+       "code": "高一上/1/綜合演練",
+       "name": "◎第一章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "383783"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高一上/2",
+     "no": 2,
+     "name": "指數、對數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "383743"
+     ],
+     "sections": [
+      {
+       "code": "高一上/2/1",
+       "name": "指數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383744"
+       ],
+       "knowledge": [
+        {
+         "name": "整數指數與指數律",
+         "hanlin_section_id": "383745"
+        },
+        {
+         "name": "有理數指數與指數律",
+         "hanlin_section_id": "383746"
+        },
+        {
+         "name": "實數指數與指數律",
+         "hanlin_section_id": "383747"
+        },
+        {
+         "name": "科學記號與有效數字",
+         "hanlin_section_id": "383748"
+        }
+       ]
+      },
+      {
+       "code": "高一上/2/2",
+       "name": "常用對數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383749"
+       ],
+       "knowledge": [
+        {
+         "name": "常用對數",
+         "hanlin_section_id": "383750"
+        },
+        {
+         "name": "對數的大小",
+         "hanlin_section_id": "383751"
+        }
+       ]
+      },
+      {
+       "code": "高一上/2/綜合演練",
+       "name": "◎第二章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "383784"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高一上/3",
+     "no": 3,
+     "name": "多項式函數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "383752"
+     ],
+     "sections": [
+      {
+       "code": "高一上/3/1",
+       "name": "多項式的運算與應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383753"
+       ],
+       "knowledge": [
+        {
+         "name": "多項式的定義",
+         "hanlin_section_id": "383754"
+        },
+        {
+         "name": "多項式的四則運算",
+         "hanlin_section_id": "383755"
+        },
+        {
+         "name": "餘式定理與因式定理",
+         "hanlin_section_id": "383756"
+        }
+       ]
+      },
+      {
+       "code": "高一上/3/2",
+       "name": "簡單多項式函數及其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383757"
+       ],
+       "knowledge": [
+        {
+         "name": "坐標圖形的對稱性",
+         "hanlin_section_id": "383758"
+        },
+        {
+         "name": "函數",
+         "hanlin_section_id": "383759"
+        },
+        {
+         "name": "常數函數與一次函數",
+         "hanlin_section_id": "383760"
+        },
+        {
+         "name": "二次函數",
+         "hanlin_section_id": "383761"
+        }
+       ]
+      },
+      {
+       "code": "高一上/3/3",
+       "name": "多項式函數的圖形與多項式不等式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383762"
+       ],
+       "knowledge": [
+        {
+         "name": "三次函數的圖形",
+         "hanlin_section_id": "383763"
+        },
+        {
+         "name": "三次函數圖形的大域特徵",
+         "hanlin_section_id": "383764"
+        },
+        {
+         "name": "一次不等式",
+         "hanlin_section_id": "383765"
+        },
+        {
+         "name": "二次不等式",
+         "hanlin_section_id": "383766"
+        },
+        {
+         "name": "高次不等式",
+         "hanlin_section_id": "383767"
+        }
+       ]
+      },
+      {
+       "code": "高一上/3/綜合演練",
+       "name": "◎第三章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "383785"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高一上/4",
+     "no": 4,
+     "name": "直線與圓",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "383768"
+     ],
+     "sections": [
+      {
+       "code": "高一上/4/1",
+       "name": "直線方程式及其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383769"
+       ],
+       "knowledge": [
+        {
+         "name": "直線的斜率",
+         "hanlin_section_id": "383770"
+        },
+        {
+         "name": "直線方程式",
+         "hanlin_section_id": "383771"
+        },
+        {
+         "name": "直線的平移",
+         "hanlin_section_id": "383772"
+        },
+        {
+         "name": "兩直線關係",
+         "hanlin_section_id": "383773"
+        }
+       ]
+      },
+      {
+       "code": "高一上/4/2",
+       "name": "直線方程式的應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383774"
+       ],
+       "knowledge": [
+        {
+         "name": "聯立方程式的幾何意義",
+         "hanlin_section_id": "383775"
+        },
+        {
+         "name": "點到直線的距離",
+         "hanlin_section_id": "383776"
+        },
+        {
+         "name": "二元一次不等式",
+         "hanlin_section_id": "383777"
+        }
+       ]
+      },
+      {
+       "code": "高一上/4/3",
+       "name": "圓與直線的關係",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "383778"
+       ],
+       "knowledge": [
+        {
+         "name": "圓的定義與方程式",
+         "hanlin_section_id": "383779"
+        },
+        {
+         "name": "圓與點的位置關係",
+         "hanlin_section_id": "383780"
+        },
+        {
+         "name": "圓與直線的關係",
+         "hanlin_section_id": "383781"
+        },
+        {
+         "name": "圓的切線",
+         "hanlin_section_id": "383782"
+        }
+       ]
+      },
+      {
+       "code": "高一上/4/綜合演練",
+       "name": "◎第四章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "383786"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高一下",
+   "stage": "高中",
+   "grade": "高一",
+   "term": "下",
+   "hanlin_volume": "第二冊",
+   "chapters": [
+    {
+     "code": "高一下/1",
+     "no": 1,
+     "name": "數列與級數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354815"
+     ],
+     "sections": [
+      {
+       "code": "高一下/1/1",
+       "name": "數列",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354816"
+       ],
+       "knowledge": [
+        {
+         "name": "數列的定義",
+         "hanlin_section_id": "354817"
+        },
+        {
+         "name": "遞迴數列",
+         "hanlin_section_id": "354818"
+        },
+        {
+         "name": "數學歸納法",
+         "hanlin_section_id": "354819"
+        }
+       ]
+      },
+      {
+       "code": "高一下/1/2",
+       "name": "級數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354820"
+       ],
+       "knowledge": [
+        {
+         "name": "級數",
+         "hanlin_section_id": "354821"
+        },
+        {
+         "name": "等差級數與等比級數",
+         "hanlin_section_id": "354822"
+        },
+        {
+         "name": "常用的求和公式",
+         "hanlin_section_id": "354823"
+        }
+       ]
+      },
+      {
+       "code": "高一下/1/綜合演練",
+       "name": "◎第一章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354867"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高一下/2",
+     "no": 2,
+     "name": "數據分析",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354824"
+     ],
+     "sections": [
+      {
+       "code": "高一下/2/1",
+       "name": "一維數據分析",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354825"
+       ],
+       "knowledge": [
+        {
+         "name": "平均數",
+         "hanlin_section_id": "354826"
+        },
+        {
+         "name": "百分位數",
+         "hanlin_section_id": "354827"
+        },
+        {
+         "name": "標準差",
+         "hanlin_section_id": "354828"
+        },
+        {
+         "name": "數據的伸縮與平移",
+         "hanlin_section_id": "354829"
+        },
+        {
+         "name": "標準化數據",
+         "hanlin_section_id": "354830"
+        }
+       ]
+      },
+      {
+       "code": "高一下/2/2",
+       "name": "二維數據分析",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354831"
+       ],
+       "knowledge": [
+        {
+         "name": "散布圖",
+         "hanlin_section_id": "354832"
+        },
+        {
+         "name": "相關係數",
+         "hanlin_section_id": "354833"
+        },
+        {
+         "name": "最小平方法與最適直線",
+         "hanlin_section_id": "354834"
+        }
+       ]
+      },
+      {
+       "code": "高一下/2/綜合演練",
+       "name": "◎第二章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354868"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高一下/3",
+     "no": 3,
+     "name": "排列組合與機率",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354835"
+     ],
+     "sections": [
+      {
+       "code": "高一下/3/1",
+       "name": "計數原理",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354836"
+       ],
+       "knowledge": [
+        {
+         "name": "邏輯與集合",
+         "hanlin_section_id": "354837"
+        },
+        {
+         "name": "基本計數原理",
+         "hanlin_section_id": "354838"
+        }
+       ]
+      },
+      {
+       "code": "高一下/3/2",
+       "name": "排列",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354839"
+       ],
+       "knowledge": [
+        {
+         "name": "排列",
+         "hanlin_section_id": "354840"
+        },
+        {
+         "name": "重複排列",
+         "hanlin_section_id": "354841"
+        }
+       ]
+      },
+      {
+       "code": "高一下/3/3",
+       "name": "組合",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354842"
+       ],
+       "knowledge": [
+        {
+         "name": "組合",
+         "hanlin_section_id": "354843"
+        },
+        {
+         "name": "二項式定理",
+         "hanlin_section_id": "354844"
+        },
+        {
+         "name": "巴斯卡三角形",
+         "hanlin_section_id": "354845"
+        }
+       ]
+      },
+      {
+       "code": "高一下/3/4",
+       "name": "機率",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354846"
+       ],
+       "knowledge": [
+        {
+         "name": "樣本空間",
+         "hanlin_section_id": "354847"
+        },
+        {
+         "name": "事件",
+         "hanlin_section_id": "354848"
+        },
+        {
+         "name": "古典機率",
+         "hanlin_section_id": "354849"
+        },
+        {
+         "name": "期望值",
+         "hanlin_section_id": "354850"
+        }
+       ]
+      },
+      {
+       "code": "高一下/3/綜合演練",
+       "name": "◎第三章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354869"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高一下/4",
+     "no": 4,
+     "name": "三角比",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354851"
+     ],
+     "sections": [
+      {
+       "code": "高一下/4/1",
+       "name": "直角三角形的邊角關係",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354852"
+       ],
+       "knowledge": [
+        {
+         "name": "直角三角形的三角比",
+         "hanlin_section_id": "354853"
+        },
+        {
+         "name": "三角比的基本關係",
+         "hanlin_section_id": "354854"
+        },
+        {
+         "name": "用計算機求三角比與角度",
+         "hanlin_section_id": "354855"
+        }
+       ]
+      },
+      {
+       "code": "高一下/4/2",
+       "name": "廣義角與極坐標",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354856"
+       ],
+       "knowledge": [
+        {
+         "name": "廣義角",
+         "hanlin_section_id": "354857"
+        },
+        {
+         "name": "廣義角的三角比",
+         "hanlin_section_id": "354858"
+        },
+        {
+         "name": "廣義角三角比的基本關係",
+         "hanlin_section_id": "354859"
+        },
+        {
+         "name": "直線的斜角",
+         "hanlin_section_id": "354860"
+        },
+        {
+         "name": "極坐標",
+         "hanlin_section_id": "354861"
+        }
+       ]
+      },
+      {
+       "code": "高一下/4/3",
+       "name": "面積公式與正餘弦定理",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354862"
+       ],
+       "knowledge": [
+        {
+         "name": "正射影長",
+         "hanlin_section_id": "354863"
+        },
+        {
+         "name": "面積公式",
+         "hanlin_section_id": "354864"
+        },
+        {
+         "name": "正弦定理",
+         "hanlin_section_id": "354865"
+        },
+        {
+         "name": "餘弦定理",
+         "hanlin_section_id": "354866"
+        }
+       ]
+      },
+      {
+       "code": "高一下/4/綜合演練",
+       "name": "◎第四章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354870"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高二上A",
+   "stage": "高中",
+   "grade": "高二",
+   "term": "上",
+   "hanlin_volume": "第三冊A",
+   "chapters": [
+    {
+     "code": "高二上A/1",
+     "no": 1,
+     "name": "三角函數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "382878"
+     ],
+     "sections": [
+      {
+       "code": "高二上A/1/1",
+       "name": "弧度量",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382879"
+       ],
+       "knowledge": [
+        {
+         "name": "弳的定義",
+         "hanlin_section_id": "382880"
+        },
+        {
+         "name": "扇形的弧長與面積",
+         "hanlin_section_id": "382881"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/1/2",
+       "name": "三角函數的圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382882"
+       ],
+       "knowledge": [
+        {
+         "name": "三角函數的圖形",
+         "hanlin_section_id": "382883"
+        },
+        {
+         "name": "三角函數圖形的平移與伸縮",
+         "hanlin_section_id": "382884"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/1/3",
+       "name": "常用的三角函數公式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382885"
+       ],
+       "knowledge": [
+        {
+         "name": "和角公式與差角公式",
+         "hanlin_section_id": "382886"
+        },
+        {
+         "name": "二倍角公式",
+         "hanlin_section_id": "382887"
+        },
+        {
+         "name": "半角公式",
+         "hanlin_section_id": "382888"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/1/4",
+       "name": "正餘弦函數的疊合",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382889"
+       ],
+       "knowledge": [
+        {
+         "name": "正餘弦函數的疊合",
+         "hanlin_section_id": "382890"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/1/綜合演練",
+       "name": "◎第一章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "382923"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二上A/2",
+     "no": 2,
+     "name": "指數與對數函數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "382891"
+     ],
+     "sections": [
+      {
+       "code": "高二上A/2/1",
+       "name": "指數函數及其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382892"
+       ],
+       "knowledge": [
+        {
+         "name": "指數函數的圖形與特徵",
+         "hanlin_section_id": "382893"
+        },
+        {
+         "name": "指數方程式與指數不等式",
+         "hanlin_section_id": "382894"
+        },
+        {
+         "name": "指數的應用",
+         "hanlin_section_id": "382895"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/2/2",
+       "name": "對數與對數律",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382896"
+       ],
+       "knowledge": [
+        {
+         "name": "常用對數的意義與對數律",
+         "hanlin_section_id": "382897"
+        },
+        {
+         "name": "一般對數與換底公式",
+         "hanlin_section_id": "382898"
+        },
+        {
+         "name": "對數的應用",
+         "hanlin_section_id": "382899"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/2/3",
+       "name": "對數函數及其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382900"
+       ],
+       "knowledge": [
+        {
+         "name": "對數函數的圖形與特徵",
+         "hanlin_section_id": "382901"
+        },
+        {
+         "name": "對數方程式與對數不等式",
+         "hanlin_section_id": "382902"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/2/綜合演練",
+       "name": "◎第二章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "382924"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二上A/3",
+     "no": 3,
+     "name": "平面向量",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "382903"
+     ],
+     "sections": [
+      {
+       "code": "高二上A/3/1",
+       "name": "平面向量的表示法",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382904"
+       ],
+       "knowledge": [
+        {
+         "name": "向量的幾何表示法",
+         "hanlin_section_id": "382905"
+        },
+        {
+         "name": "向量的坐標表示法",
+         "hanlin_section_id": "382906"
+        },
+        {
+         "name": "向量的線性組合",
+         "hanlin_section_id": "382907"
+        },
+        {
+         "name": "分點公式",
+         "hanlin_section_id": "382908"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/3/2",
+       "name": "平面向量的內積",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382909"
+       ],
+       "knowledge": [
+        {
+         "name": "向量的夾角",
+         "hanlin_section_id": "382910"
+        },
+        {
+         "name": "向量的內積",
+         "hanlin_section_id": "382911"
+        },
+        {
+         "name": "內積的性質",
+         "hanlin_section_id": "382912"
+        },
+        {
+         "name": "柯西不等式",
+         "hanlin_section_id": "382913"
+        },
+        {
+         "name": "正射影",
+         "hanlin_section_id": "382914"
+        },
+        {
+         "name": "三角不等式",
+         "hanlin_section_id": "382915"
+        },
+        {
+         "name": "直線參數式",
+         "hanlin_section_id": "382916"
+        },
+        {
+         "name": "直線的法向量與兩直線的夾角",
+         "hanlin_section_id": "382917"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/3/3",
+       "name": "面積與二階行列式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382918"
+       ],
+       "knowledge": [
+        {
+         "name": "面積公式與二階行列式",
+         "hanlin_section_id": "382919"
+        },
+        {
+         "name": "行列式的性質",
+         "hanlin_section_id": "382920"
+        },
+        {
+         "name": "二元一次方程組與克拉瑪公式",
+         "hanlin_section_id": "382921"
+        },
+        {
+         "name": "加減消去法",
+         "hanlin_section_id": "382922"
+        }
+       ]
+      },
+      {
+       "code": "高二上A/3/綜合演練",
+       "name": "◎第三章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "382925"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高二上B",
+   "stage": "高中",
+   "grade": "高二",
+   "term": "上",
+   "hanlin_volume": "第三冊B",
+   "chapters": [
+    {
+     "code": "高二上B/1",
+     "no": 1,
+     "name": "正弦函數與週期性現象",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "382795"
+     ],
+     "sections": [
+      {
+       "code": "高二上B/1/1",
+       "name": "弧度量",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382796"
+       ],
+       "knowledge": [
+        {
+         "name": "弧度量的定義",
+         "hanlin_section_id": "382797"
+        },
+        {
+         "name": "弧長與扇形面積",
+         "hanlin_section_id": "382798"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/1/2",
+       "name": "週期性數學模型",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382799"
+       ],
+       "knowledge": [
+        {
+         "name": "週期性現象",
+         "hanlin_section_id": "382800"
+        },
+        {
+         "name": "正弦函數的圖形",
+         "hanlin_section_id": "382801"
+        },
+        {
+         "name": "正弦函數圖形的平移與伸縮",
+         "hanlin_section_id": "382802"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/1/綜合演練",
+       "name": "◎第一章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "382832"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二上B/2",
+     "no": 2,
+     "name": "按比例成長模型",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "382803"
+     ],
+     "sections": [
+      {
+       "code": "高二上B/2/1",
+       "name": "指數函數及其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382804"
+       ],
+       "knowledge": [
+        {
+         "name": "指數函數的定義",
+         "hanlin_section_id": "382805"
+        },
+        {
+         "name": "指數函數的圖形與特徵",
+         "hanlin_section_id": "382806"
+        },
+        {
+         "name": "指數的應用",
+         "hanlin_section_id": "382807"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/2/2",
+       "name": "對數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382808"
+       ],
+       "knowledge": [
+        {
+         "name": "常用對數的性質",
+         "hanlin_section_id": "382809"
+        },
+        {
+         "name": "一般對數與常用對數的關係",
+         "hanlin_section_id": "382810"
+        },
+        {
+         "name": "對數的應用",
+         "hanlin_section_id": "382811"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/2/3",
+       "name": "對數函數及其圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382812"
+       ],
+       "knowledge": [
+        {
+         "name": "對數函數的圖形與特徵",
+         "hanlin_section_id": "382813"
+        },
+        {
+         "name": "指數函數與對數函數圖形的關係",
+         "hanlin_section_id": "382814"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/2/綜合演練",
+       "name": "◎第二章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "382833"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二上B/3",
+     "no": 3,
+     "name": "平面向量與應用",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "382815"
+     ],
+     "sections": [
+      {
+       "code": "高二上B/3/1",
+       "name": "平面向量的表示法",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382816"
+       ],
+       "knowledge": [
+        {
+         "name": "向量的幾何表示法",
+         "hanlin_section_id": "382817"
+        },
+        {
+         "name": "向量的坐標表示法",
+         "hanlin_section_id": "382818"
+        },
+        {
+         "name": "向量的線性組合",
+         "hanlin_section_id": "382819"
+        },
+        {
+         "name": "分點公式",
+         "hanlin_section_id": "382820"
+        },
+        {
+         "name": "向量在平面設計上的應用",
+         "hanlin_section_id": "382821"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/3/2",
+       "name": "平面向量的內積",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382822"
+       ],
+       "knowledge": [
+        {
+         "name": "向量的夾角與內積",
+         "hanlin_section_id": "382823"
+        },
+        {
+         "name": "內積的性質",
+         "hanlin_section_id": "382824"
+        },
+        {
+         "name": "正射影",
+         "hanlin_section_id": "382825"
+        },
+        {
+         "name": "直線的法向量",
+         "hanlin_section_id": "382826"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/3/3",
+       "name": "平面上的比例",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "382827"
+       ],
+       "knowledge": [
+        {
+         "name": "單點透視法",
+         "hanlin_section_id": "382828"
+        },
+        {
+         "name": "A系列紙張規格",
+         "hanlin_section_id": "382829"
+        },
+        {
+         "name": "黃金比例與螺線",
+         "hanlin_section_id": "382830"
+        },
+        {
+         "name": "平面幾何與設計",
+         "hanlin_section_id": "382831"
+        }
+       ]
+      },
+      {
+       "code": "高二上B/3/綜合演練",
+       "name": "◎第三章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "382834"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高二下A",
+   "stage": "高中",
+   "grade": "高二",
+   "term": "下",
+   "hanlin_volume": "第四冊A",
+   "chapters": [
+    {
+     "code": "高二下A/1",
+     "no": 1,
+     "name": "空間向量",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354755"
+     ],
+     "sections": [
+      {
+       "code": "高二下A/1/1",
+       "name": "空間概念",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354756"
+       ],
+       "knowledge": [
+        {
+         "name": "直線與直線的關係",
+         "hanlin_section_id": "354757"
+        },
+        {
+         "name": "直線與平面的關係",
+         "hanlin_section_id": "354758"
+        },
+        {
+         "name": "平面與平面的關係",
+         "hanlin_section_id": "354759"
+        },
+        {
+         "name": "三垂線定理",
+         "hanlin_section_id": "354760"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/1/2",
+       "name": "空間向量的坐標表示法",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354761"
+       ],
+       "knowledge": [
+        {
+         "name": "空間坐標系",
+         "hanlin_section_id": "354762"
+        },
+        {
+         "name": "空間向量的加、減法與係數積",
+         "hanlin_section_id": "354763"
+        },
+        {
+         "name": "分點公式與線性組合",
+         "hanlin_section_id": "354764"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/1/3",
+       "name": "空間向量的內積",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354765"
+       ],
+       "knowledge": [
+        {
+         "name": "空間向量的內積",
+         "hanlin_section_id": "354766"
+        },
+        {
+         "name": "正射影",
+         "hanlin_section_id": "354767"
+        },
+        {
+         "name": "柯西不等式",
+         "hanlin_section_id": "354768"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/1/4",
+       "name": "外積、體積與行列式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354769"
+       ],
+       "knowledge": [
+        {
+         "name": "空間向量的外積",
+         "hanlin_section_id": "354770"
+        },
+        {
+         "name": "三階行列式的定義",
+         "hanlin_section_id": "354771"
+        },
+        {
+         "name": "三階行列式的應用",
+         "hanlin_section_id": "354772"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/1/綜合演練",
+       "name": "◎第一章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354811"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二下A/2",
+     "no": 2,
+     "name": "空間中的平面與直線",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354773"
+     ],
+     "sections": [
+      {
+       "code": "高二下A/2/1",
+       "name": "平面方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354774"
+       ],
+       "knowledge": [
+        {
+         "name": "平面方程式",
+         "hanlin_section_id": "354775"
+        },
+        {
+         "name": "兩平面的夾角",
+         "hanlin_section_id": "354776"
+        },
+        {
+         "name": "點到平面的距離",
+         "hanlin_section_id": "354777"
+        },
+        {
+         "name": "兩平行平面的距離",
+         "hanlin_section_id": "354778"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/2/2",
+       "name": "空間直線方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354779"
+       ],
+       "knowledge": [
+        {
+         "name": "直線方程式",
+         "hanlin_section_id": "354780"
+        },
+        {
+         "name": "直線與平面的關係",
+         "hanlin_section_id": "354781"
+        },
+        {
+         "name": "兩直線的關係",
+         "hanlin_section_id": "354782"
+        },
+        {
+         "name": "點到直線的距離",
+         "hanlin_section_id": "354783"
+        },
+        {
+         "name": "兩平行線的距離",
+         "hanlin_section_id": "354784"
+        },
+        {
+         "name": "兩歪斜線的距離",
+         "hanlin_section_id": "354785"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/2/綜合演練",
+       "name": "◎第二章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354812"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二下A/3",
+     "no": 3,
+     "name": "機率",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354786"
+     ],
+     "sections": [
+      {
+       "code": "高二下A/3/1",
+       "name": "條件機率與獨立事件",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354787"
+       ],
+       "knowledge": [
+        {
+         "name": "機率的性質",
+         "hanlin_section_id": "354788"
+        },
+        {
+         "name": "條件機率",
+         "hanlin_section_id": "354789"
+        },
+        {
+         "name": "獨立事件",
+         "hanlin_section_id": "354790"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/3/2",
+       "name": "貝氏定理",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354791"
+       ],
+       "knowledge": [
+        {
+         "name": "條件機率的乘法法則",
+         "hanlin_section_id": "354792"
+        },
+        {
+         "name": "貝氏定理",
+         "hanlin_section_id": "354793"
+        },
+        {
+         "name": "主觀機率與客觀機率",
+         "hanlin_section_id": "354794"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/3/綜合演練",
+       "name": "◎第三章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354813"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二下A/4",
+     "no": 4,
+     "name": "矩陣",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "354795"
+     ],
+     "sections": [
+      {
+       "code": "高二下A/4/1",
+       "name": "高斯消去法與矩陣",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354796"
+       ],
+       "knowledge": [
+        {
+         "name": "高斯消去法",
+         "hanlin_section_id": "354797"
+        },
+        {
+         "name": "矩陣的列運算",
+         "hanlin_section_id": "354798"
+        },
+        {
+         "name": "高斯消去法判斷三元一次方程組的解",
+         "hanlin_section_id": "354799"
+        },
+        {
+         "name": "空間向量的線性組合",
+         "hanlin_section_id": "354800"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/4/2",
+       "name": "矩陣的運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354801"
+       ],
+       "knowledge": [
+        {
+         "name": "矩陣的定義",
+         "hanlin_section_id": "354802"
+        },
+        {
+         "name": "矩陣的加法與減法",
+         "hanlin_section_id": "354803"
+        },
+        {
+         "name": "矩陣的係數積",
+         "hanlin_section_id": "354804"
+        },
+        {
+         "name": "矩陣的乘法",
+         "hanlin_section_id": "354805"
+        },
+        {
+         "name": "二階方陣的乘法反方陣",
+         "hanlin_section_id": "354806"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/4/3",
+       "name": "矩陣的應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "354807"
+       ],
+       "knowledge": [
+        {
+         "name": "轉移矩陣",
+         "hanlin_section_id": "354808"
+        },
+        {
+         "name": "二階線性變換",
+         "hanlin_section_id": "354809"
+        },
+        {
+         "name": "伸縮、鏡射、旋轉、推移",
+         "hanlin_section_id": "354810"
+        }
+       ]
+      },
+      {
+       "code": "高二下A/4/綜合演練",
+       "name": "◎第四章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "354814"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高二下B",
+   "stage": "高中",
+   "grade": "高二",
+   "term": "下",
+   "hanlin_volume": "第四冊B",
+   "chapters": [
+    {
+     "code": "高二下B/1",
+     "no": 1,
+     "name": "空間概念與空間坐標系",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "355647"
+     ],
+     "sections": [
+      {
+       "code": "高二下B/1/1",
+       "name": "空間概念",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355648"
+       ],
+       "knowledge": [
+        {
+         "name": "直線與直線的關係",
+         "hanlin_section_id": "355649"
+        },
+        {
+         "name": "直線與平面的關係",
+         "hanlin_section_id": "355650"
+        },
+        {
+         "name": "平面與平面的關係",
+         "hanlin_section_id": "355651"
+        },
+        {
+         "name": "長方體表面上的兩點距離",
+         "hanlin_section_id": "355652"
+        },
+        {
+         "name": "空間中立體圖形的展開圖",
+         "hanlin_section_id": "355653"
+        },
+        {
+         "name": "平面與空間圖形的截痕",
+         "hanlin_section_id": "355654"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/1/2",
+       "name": "空間坐標系",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355655"
+       ],
+       "knowledge": [
+        {
+         "name": "空間坐標系",
+         "hanlin_section_id": "355656"
+        },
+        {
+         "name": "球面與平面的截痕及經緯線",
+         "hanlin_section_id": "355657"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/1/3",
+       "name": "圓錐曲線的認識與應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355658"
+       ],
+       "knowledge": [
+        {
+         "name": "生活中的圓錐曲線",
+         "hanlin_section_id": "355659"
+        },
+        {
+         "name": "圓錐截痕",
+         "hanlin_section_id": "355660"
+        },
+        {
+         "name": "圓錐曲線的應用",
+         "hanlin_section_id": "355661"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/1/綜合演練",
+       "name": "◎第一章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "355677"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二下B/2",
+     "no": 2,
+     "name": "機率",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "355662"
+     ],
+     "sections": [
+      {
+       "code": "高二下B/2/1",
+       "name": "條件機率與獨立事件",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355663"
+       ],
+       "knowledge": [
+        {
+         "name": "機率的性質",
+         "hanlin_section_id": "355664"
+        },
+        {
+         "name": "條件機率",
+         "hanlin_section_id": "355665"
+        },
+        {
+         "name": "獨立事件",
+         "hanlin_section_id": "355666"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/2/2",
+       "name": "貝氏定理",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355667"
+       ],
+       "knowledge": [
+        {
+         "name": "條件機率的乘法法則",
+         "hanlin_section_id": "355668"
+        },
+        {
+         "name": "貝氏定理",
+         "hanlin_section_id": "355669"
+        },
+        {
+         "name": "主觀機率與客觀機率",
+         "hanlin_section_id": "355670"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/2/綜合演練",
+       "name": "◎第二章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "355678"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高二下B/3",
+     "no": 3,
+     "name": "矩陣與資料表格",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "355671"
+     ],
+     "sections": [
+      {
+       "code": "高二下B/3/1",
+       "name": "矩陣的定義與運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355672"
+       ],
+       "knowledge": [
+        {
+         "name": "矩陣的定義",
+         "hanlin_section_id": "355673"
+        },
+        {
+         "name": "矩陣的運算",
+         "hanlin_section_id": "355674"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/3/2",
+       "name": "乘法反方陣與矩陣的應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355675"
+       ],
+       "knowledge": [
+        {
+         "name": "乘法反方陣與矩陣的應用",
+         "hanlin_section_id": "355676"
+        }
+       ]
+      },
+      {
+       "code": "高二下B/3/綜合演練",
+       "name": "◎第三章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "355679"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高三上甲",
+   "stage": "高中",
+   "grade": "高三",
+   "term": "上",
+   "hanlin_volume": "選修數學甲(上)",
+   "chapters": [
+    {
+     "code": "高三上甲/1",
+     "no": 1,
+     "name": "極限與函數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "398602"
+     ],
+     "sections": [
+      {
+       "code": "高三上甲/1/1",
+       "name": "數列及其極限",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398603"
+       ],
+       "knowledge": [
+        {
+         "name": "數列、數列的極限",
+         "hanlin_section_id": "398604"
+        },
+        {
+         "name": "數列極限的運算性質",
+         "hanlin_section_id": "398605"
+        },
+        {
+         "name": "以數學歸納法比較兩數列的大小",
+         "hanlin_section_id": "398606"
+        },
+        {
+         "name": "夾擠定理求數列極值",
+         "hanlin_section_id": "398607"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/1/2",
+       "name": "無窮等比級數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398608"
+       ],
+       "knowledge": [
+        {
+         "name": "Σ的意義與性質",
+         "hanlin_section_id": "398609"
+        },
+        {
+         "name": "無窮級數的和",
+         "hanlin_section_id": "398610"
+        },
+        {
+         "name": "無窮等比級數與循環小數",
+         "hanlin_section_id": "398611"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/1/3",
+       "name": "函數的概念",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398612"
+       ],
+       "knowledge": [
+        {
+         "name": "函數的定義",
+         "hanlin_section_id": "398613"
+        },
+        {
+         "name": "函數的四則運算",
+         "hanlin_section_id": "398614"
+        },
+        {
+         "name": "合成函數",
+         "hanlin_section_id": "398615"
+        },
+        {
+         "name": "函數的圖形",
+         "hanlin_section_id": "398616"
+        },
+        {
+         "name": "函數的奇偶性",
+         "hanlin_section_id": "398617"
+        },
+        {
+         "name": "函數圖形的凹向性",
+         "hanlin_section_id": "398618"
+        },
+        {
+         "name": "反函數的概念",
+         "hanlin_section_id": "398619"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/1/4",
+       "name": "函數的極限",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398620"
+       ],
+       "knowledge": [
+        {
+         "name": "函數的極限",
+         "hanlin_section_id": "398621"
+        },
+        {
+         "name": "連續函數",
+         "hanlin_section_id": "398622"
+        },
+        {
+         "name": "介值定理與勘根定理",
+         "hanlin_section_id": "398623"
+        },
+        {
+         "name": "夾擠定理求函數極值",
+         "hanlin_section_id": "398624"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/1/綜合演練",
+       "name": "◎第一章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "398646"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三上甲/2",
+     "no": 2,
+     "name": "微分",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "398625"
+     ],
+     "sections": [
+      {
+       "code": "高三上甲/2/1",
+       "name": "微分的定義與運算",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398626"
+       ],
+       "knowledge": [
+        {
+         "name": "切線斜率與導數",
+         "hanlin_section_id": "398627"
+        },
+        {
+         "name": "導函數的定義",
+         "hanlin_section_id": "398628"
+        },
+        {
+         "name": "微分的運算",
+         "hanlin_section_id": "398629"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/2/2",
+       "name": "導函數與函數圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398630"
+       ],
+       "knowledge": [
+        {
+         "name": "導數的應用",
+         "hanlin_section_id": "398631"
+        },
+        {
+         "name": "函數的遞增與遞減",
+         "hanlin_section_id": "398632"
+        },
+        {
+         "name": "凹向性與二階導函數",
+         "hanlin_section_id": "398633"
+        },
+        {
+         "name": "三次函數的繪圖",
+         "hanlin_section_id": "398634"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/2/綜合演練",
+       "name": "◎第二章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "398647"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三上甲/3",
+     "no": 3,
+     "name": "積分",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "398635"
+     ],
+     "sections": [
+      {
+       "code": "高三上甲/3/1",
+       "name": "積分的意義",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398636"
+       ],
+       "knowledge": [
+        {
+         "name": "面積",
+         "hanlin_section_id": "398637"
+        },
+        {
+         "name": "定積分",
+         "hanlin_section_id": "398638"
+        },
+        {
+         "name": "反導函數與不定積分",
+         "hanlin_section_id": "398639"
+        },
+        {
+         "name": "微積分基本定理",
+         "hanlin_section_id": "398640"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/3/2",
+       "name": "積分的應用",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "398641"
+       ],
+       "knowledge": [
+        {
+         "name": "兩函數圖形所圍區域的面積",
+         "hanlin_section_id": "398642"
+        },
+        {
+         "name": "圓面積",
+         "hanlin_section_id": "398643"
+        },
+        {
+         "name": "區間內函數值的平均與重力加速度",
+         "hanlin_section_id": "398644"
+        },
+        {
+         "name": "立體體積",
+         "hanlin_section_id": "398645"
+        }
+       ]
+      },
+      {
+       "code": "高三上甲/3/綜合演練",
+       "name": "◎第三章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "398648"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高三下甲",
+   "stage": "高中",
+   "grade": "高三",
+   "term": "下",
+   "hanlin_volume": "選修數學甲(下)",
+   "chapters": [
+    {
+     "code": "高三下甲/1",
+     "no": 1,
+     "name": "二次曲線",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "355110"
+     ],
+     "sections": [
+      {
+       "code": "高三下甲/1/1",
+       "name": "拋物線",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355111"
+       ],
+       "knowledge": [
+        {
+         "name": "拋物線的定義",
+         "hanlin_section_id": "355112"
+        },
+        {
+         "name": "拋物線的各要素",
+         "hanlin_section_id": "355113"
+        },
+        {
+         "name": "拋物線的方程式與標準式",
+         "hanlin_section_id": "355114"
+        },
+        {
+         "name": "拋物線的平移",
+         "hanlin_section_id": "355115"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/1/2",
+       "name": "橢圓",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355116"
+       ],
+       "knowledge": [
+        {
+         "name": "橢圓的定義",
+         "hanlin_section_id": "355117"
+        },
+        {
+         "name": "橢圓的各要素",
+         "hanlin_section_id": "355118"
+        },
+        {
+         "name": "橢圓的方程式與標準式",
+         "hanlin_section_id": "355119"
+        },
+        {
+         "name": "橢圓的平移﹑伸縮與旋轉",
+         "hanlin_section_id": "355120"
+        },
+        {
+         "name": "圓﹑橢圓的參數式",
+         "hanlin_section_id": "355121"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/1/3",
+       "name": "雙曲線",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355122"
+       ],
+       "knowledge": [
+        {
+         "name": "雙曲線的定義",
+         "hanlin_section_id": "355123"
+        },
+        {
+         "name": "雙曲線的各要素",
+         "hanlin_section_id": "355124"
+        },
+        {
+         "name": "雙曲線的方程式與標準式",
+         "hanlin_section_id": "355125"
+        },
+        {
+         "name": "雙曲線的平移與伸縮",
+         "hanlin_section_id": "355126"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/1/綜合演練",
+       "name": "◎第一章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "355148"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三下甲/2",
+     "no": 2,
+     "name": "複數與多項式方程式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "355127"
+     ],
+     "sections": [
+      {
+       "code": "高三下甲/2/1",
+       "name": "複數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355128"
+       ],
+       "knowledge": [
+        {
+         "name": "i代表根號負一",
+         "hanlin_section_id": "355129"
+        },
+        {
+         "name": "複數與複數平面",
+         "hanlin_section_id": "355130"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/2/2",
+       "name": "多項式方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355131"
+       ],
+       "knowledge": [
+        {
+         "name": "一元二次方程式的解",
+         "hanlin_section_id": "355132"
+        },
+        {
+         "name": "代數基本定理",
+         "hanlin_section_id": "355133"
+        },
+        {
+         "name": "虛根成對定理",
+         "hanlin_section_id": "355134"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/2/3",
+       "name": "複數的極式與幾何意義",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355135"
+       ],
+       "knowledge": [
+        {
+         "name": "複數的極式",
+         "hanlin_section_id": "355136"
+        },
+        {
+         "name": "棣美弗定理",
+         "hanlin_section_id": "355137"
+        },
+        {
+         "name": "複數的 n 次方根",
+         "hanlin_section_id": "355138"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/2/綜合演練",
+       "name": "◎第二章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "355149"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三下甲/3",
+     "no": 3,
+     "name": "機率統計",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "355139"
+     ],
+     "sections": [
+      {
+       "code": "高三下甲/3/1",
+       "name": "離散型隨機變數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355140"
+       ],
+       "knowledge": [
+        {
+         "name": "隨機的意義",
+         "hanlin_section_id": "355141"
+        },
+        {
+         "name": "隨機變數的期望值﹑變異數與標準差",
+         "hanlin_section_id": "355142"
+        },
+        {
+         "name": "重複試驗",
+         "hanlin_section_id": "355143"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/3/2",
+       "name": "二項分布與幾何分布",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "355144"
+       ],
+       "knowledge": [
+        {
+         "name": "二項分布",
+         "hanlin_section_id": "355145"
+        },
+        {
+         "name": "幾何分布",
+         "hanlin_section_id": "355146"
+        },
+        {
+         "name": "假設檢定",
+         "hanlin_section_id": "355147"
+        }
+       ]
+      },
+      {
+       "code": "高三下甲/3/綜合演練",
+       "name": "◎第三章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "355150"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高三上乙",
+   "stage": "高中",
+   "grade": "高三",
+   "term": "上",
+   "hanlin_volume": "選修數學乙(上)",
+   "chapters": [
+    {
+     "code": "高三上乙/1",
+     "no": 1,
+     "name": "極限與函數",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "393794"
+     ],
+     "sections": [
+      {
+       "code": "高三上乙/1/1",
+       "name": "無窮等比級數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "393795"
+       ],
+       "knowledge": [
+        {
+         "name": "數列、數列的極限",
+         "hanlin_section_id": "393796"
+        },
+        {
+         "name": "數列極限的運算性質",
+         "hanlin_section_id": "393797"
+        },
+        {
+         "name": "Σ的意義與性質",
+         "hanlin_section_id": "393798"
+        },
+        {
+         "name": "無窮等比級數與循環小數",
+         "hanlin_section_id": "393799"
+        }
+       ]
+      },
+      {
+       "code": "高三上乙/1/2",
+       "name": "函數的概念",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "393800"
+       ],
+       "knowledge": [
+        {
+         "name": "函數的定義",
+         "hanlin_section_id": "393801"
+        },
+        {
+         "name": "函數的四則運算",
+         "hanlin_section_id": "393802"
+        },
+        {
+         "name": "合成函數",
+         "hanlin_section_id": "393803"
+        },
+        {
+         "name": "函數的圖形",
+         "hanlin_section_id": "393804"
+        },
+        {
+         "name": "函數的奇偶性",
+         "hanlin_section_id": "393805"
+        },
+        {
+         "name": "函數圖形的凹向性",
+         "hanlin_section_id": "393806"
+        }
+       ]
+      },
+      {
+       "code": "高三上乙/1/3",
+       "name": "函數的極限",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "393807"
+       ],
+       "knowledge": [
+        {
+         "name": "函數的極限",
+         "hanlin_section_id": "393808"
+        },
+        {
+         "name": "連續函數",
+         "hanlin_section_id": "393809"
+        },
+        {
+         "name": "介值定理與勘根定理",
+         "hanlin_section_id": "393810"
+        },
+        {
+         "name": "夾擠定理",
+         "hanlin_section_id": "393811"
+        }
+       ]
+      },
+      {
+       "code": "高三上乙/1/綜合演練",
+       "name": "◎第一章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "393828"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三上乙/2",
+     "no": 2,
+     "name": "微分",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "393812"
+     ],
+     "sections": [
+      {
+       "code": "高三上乙/2/1",
+       "name": "微分與切線",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "393813"
+       ],
+       "knowledge": [
+        {
+         "name": "切線斜率與導數",
+         "hanlin_section_id": "393814"
+        },
+        {
+         "name": "導函數的定義",
+         "hanlin_section_id": "393815"
+        },
+        {
+         "name": "微分的運算",
+         "hanlin_section_id": "393816"
+        },
+        {
+         "name": "導數的應用",
+         "hanlin_section_id": "393817"
+        },
+        {
+         "name": "邊際成本",
+         "hanlin_section_id": "393818"
+        }
+       ]
+      },
+      {
+       "code": "高三上乙/2/2",
+       "name": "導函數與函數圖形",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "393819"
+       ],
+       "knowledge": [
+        {
+         "name": "函數的遞增與遞減",
+         "hanlin_section_id": "393820"
+        },
+        {
+         "name": "凹向性與二階導函數",
+         "hanlin_section_id": "393821"
+        },
+        {
+         "name": "三次函數的繪圖",
+         "hanlin_section_id": "393822"
+        }
+       ]
+      },
+      {
+       "code": "高三上乙/2/綜合演練",
+       "name": "◎第二章_綜合演練(自學攻頂練習)",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "393829"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三上乙/3",
+     "no": 3,
+     "name": "積分",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "393823"
+     ],
+     "sections": [
+      {
+       "code": "高三上乙/3/1",
+       "name": "積分",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "393824"
+       ],
+       "knowledge": [
+        {
+         "name": "反導函數與不定積分",
+         "hanlin_section_id": "393825"
+        },
+        {
+         "name": "定積分",
+         "hanlin_section_id": "393826"
+        },
+        {
+         "name": "消費者剩餘與生產者剩餘",
+         "hanlin_section_id": "393827"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "高三下乙",
+   "stage": "高中",
+   "grade": "高三",
+   "term": "下",
+   "hanlin_volume": "選修數學乙(下)",
+   "chapters": [
+    {
+     "code": "高三下乙/1",
+     "no": 1,
+     "name": "線性規劃",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "352201"
+     ],
+     "sections": [
+      {
+       "code": "高三下乙/1/1",
+       "name": "平行直線系",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352202"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "高三下乙/1/2",
+       "name": "二元一次不等式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352203"
+       ],
+       "knowledge": []
+      },
+      {
+       "code": "高三下乙/1/3",
+       "name": "線性規劃",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352204"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三下乙/2",
+     "no": 2,
+     "name": "複數與多項式方程式",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "352205"
+     ],
+     "sections": [
+      {
+       "code": "高三下乙/2/1",
+       "name": "複數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352206"
+       ],
+       "knowledge": [
+        {
+         "name": "i代表根號負一",
+         "hanlin_section_id": "352207"
+        },
+        {
+         "name": "複數與複數平面",
+         "hanlin_section_id": "352208"
+        }
+       ]
+      },
+      {
+       "code": "高三下乙/2/2",
+       "name": "多項式方程式",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352209"
+       ],
+       "knowledge": [
+        {
+         "name": "一元二次方程式的解",
+         "hanlin_section_id": "352210"
+        },
+        {
+         "name": "代數基本定理",
+         "hanlin_section_id": "352211"
+        },
+        {
+         "name": "虛根成對定理",
+         "hanlin_section_id": "352212"
+        }
+       ]
+      },
+      {
+       "code": "高三下乙/2/綜合演練",
+       "name": "◎第二章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "352221"
+       ],
+       "knowledge": []
+      }
+     ]
+    },
+    {
+     "code": "高三下乙/3",
+     "no": 3,
+     "name": "機率統計",
+     "kind": "一般",
+     "hanlin_section_ids": [
+      "352213"
+     ],
+     "sections": [
+      {
+       "code": "高三下乙/3/1",
+       "name": "離散型隨機變數",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352214"
+       ],
+       "knowledge": [
+        {
+         "name": "隨機的意義",
+         "hanlin_section_id": "352215"
+        },
+        {
+         "name": "隨機變數的期望值、變異數與標準差",
+         "hanlin_section_id": "352216"
+        },
+        {
+         "name": "重複試驗",
+         "hanlin_section_id": "352217"
+        }
+       ]
+      },
+      {
+       "code": "高三下乙/3/2",
+       "name": "二項分布",
+       "kind": "一般",
+       "hanlin_section_ids": [
+        "352218"
+       ],
+       "knowledge": [
+        {
+         "name": "二項分布",
+         "hanlin_section_id": "352219"
+        },
+        {
+         "name": "假設檢定",
+         "hanlin_section_id": "352220"
+        }
+       ]
+      },
+      {
+       "code": "高三下乙/3/綜合演練",
+       "name": "◎第三章_綜合演練",
+       "kind": "綜合演練",
+       "hanlin_section_ids": [
+        "352222"
+       ],
+       "knowledge": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "special": [
+  {
+   "key": "教育會考",
+   "stage": "國中",
+   "hanlin_volume": "教育會考(全)",
+   "papers": [
+    {
+     "name": "115年會考",
+     "hanlin_section_id": "389177"
+    },
+    {
+     "name": "114年會考",
+     "hanlin_section_id": "389176"
+    },
+    {
+     "name": "113年會考",
+     "hanlin_section_id": "389175"
+    },
+    {
+     "name": "112年會考",
+     "hanlin_section_id": "389174"
+    },
+    {
+     "name": "111年會考補考",
+     "hanlin_section_id": "389173"
+    },
+    {
+     "name": "111年會考",
+     "hanlin_section_id": "389172"
+    },
+    {
+     "name": "110年會考補考",
+     "hanlin_section_id": "389171"
+    },
+    {
+     "name": "110年會考",
+     "hanlin_section_id": "389170"
+    },
+    {
+     "name": "109年會考補考",
+     "hanlin_section_id": "389169"
+    },
+    {
+     "name": "109年會考",
+     "hanlin_section_id": "389168"
+    },
+    {
+     "name": "108年會考",
+     "hanlin_section_id": "389167"
+    },
+    {
+     "name": "107年會考",
+     "hanlin_section_id": "389166"
+    },
+    {
+     "name": "106年會考",
+     "hanlin_section_id": "389165"
+    },
+    {
+     "name": "105年會考",
+     "hanlin_section_id": "389164"
+    },
+    {
+     "name": "104年會考",
+     "hanlin_section_id": "389163"
+    },
+    {
+     "name": "103年會考",
+     "hanlin_section_id": "389162"
+    }
+   ]
+  },
+  {
+   "key": "基本學力測驗",
+   "stage": "國中",
+   "hanlin_volume": "基本學力測驗(全)",
+   "papers": [
+    {
+     "name": "102年基測",
+     "hanlin_section_id": "389202"
+    },
+    {
+     "name": "101年基測",
+     "hanlin_section_id": "389201"
+    },
+    {
+     "name": "100年基測（北北基）",
+     "hanlin_section_id": "389200"
+    },
+    {
+     "name": "100年第二次基測",
+     "hanlin_section_id": "389199"
+    },
+    {
+     "name": "100年第一次基測",
+     "hanlin_section_id": "389198"
+    },
+    {
+     "name": "99年第二次基測",
+     "hanlin_section_id": "389197"
+    },
+    {
+     "name": "99年第一次基測",
+     "hanlin_section_id": "389196"
+    },
+    {
+     "name": "98年第二次基測",
+     "hanlin_section_id": "389195"
+    },
+    {
+     "name": "98年第一次基測",
+     "hanlin_section_id": "389194"
+    },
+    {
+     "name": "97年第二次基測",
+     "hanlin_section_id": "389193"
+    },
+    {
+     "name": "97年第一次基測",
+     "hanlin_section_id": "389192"
+    },
+    {
+     "name": "96年第二次基測",
+     "hanlin_section_id": "389191"
+    },
+    {
+     "name": "96年第一次基測",
+     "hanlin_section_id": "389190"
+    },
+    {
+     "name": "95年第二次基測",
+     "hanlin_section_id": "389189"
+    },
+    {
+     "name": "95年第一次基測",
+     "hanlin_section_id": "389188"
+    },
+    {
+     "name": "94年第二次基測",
+     "hanlin_section_id": "389187"
+    },
+    {
+     "name": "94年第一次基測",
+     "hanlin_section_id": "389186"
+    },
+    {
+     "name": "93年第二次基測",
+     "hanlin_section_id": "389185"
+    },
+    {
+     "name": "93年第一次基測",
+     "hanlin_section_id": "389184"
+    },
+    {
+     "name": "92年第二次基測",
+     "hanlin_section_id": "389183"
+    },
+    {
+     "name": "92年第一次基測",
+     "hanlin_section_id": "389182"
+    },
+    {
+     "name": "91年第二次基測",
+     "hanlin_section_id": "389181"
+    },
+    {
+     "name": "91年第一次基測",
+     "hanlin_section_id": "389180"
+    },
+    {
+     "name": "90年第二次基測",
+     "hanlin_section_id": "389179"
+    },
+    {
+     "name": "90年第一次基測",
+     "hanlin_section_id": "389178"
+    }
+   ]
+  },
+  {
+   "key": "特色招生",
+   "stage": "國中",
+   "hanlin_volume": "特色招生(全)",
+   "papers": [
+    {
+     "name": "103年特招",
+     "hanlin_section_id": "389203"
+    }
+   ]
+  },
+  {
+   "key": "歷年學測模擬試題",
+   "stage": "高中",
+   "hanlin_volume": "歷年學測模擬試題",
+   "papers": [
+    {
+     "name": "第一冊",
+     "hanlin_section_id": "371534"
+    },
+    {
+     "name": "第二冊",
+     "hanlin_section_id": "371535"
+    },
+    {
+     "name": "第三冊A",
+     "hanlin_section_id": "371536"
+    },
+    {
+     "name": "第三冊B",
+     "hanlin_section_id": "371537"
+    },
+    {
+     "name": "第四冊A",
+     "hanlin_section_id": "371538"
+    },
+    {
+     "name": "第四冊B",
+     "hanlin_section_id": "371539"
+    }
+   ]
+  }
+ ]
+}

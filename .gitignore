@@ -1,0 +1,15 @@
+# 資料與個資：不進 git（雲端用資料庫與 R2，本機用備份工具）
+data/
+qbank/batches/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+# 密碼與金鑰
+.streamlit/secrets.toml
+*.key
+# Python
+__pycache__/
+.venv/
+venv/
+# 翰林原始轉換中的檔案（含原題內容，只留本機）
+qbank/inbox/
