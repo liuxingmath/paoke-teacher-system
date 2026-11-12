@@ -215,8 +215,22 @@ def get_cookie() -> str:
 
 def set_cookie(tok: str, days: int) -> None:
     import streamlit.components.v1 as components
-    components.html(f"<script>window.parent.document.cookie='{security.COOKIE}={tok}; path=/; max-age={days * 86400}; SameSite=Lax'</script>",
-                    height=0)
+    # cookie＋localStorage 雙存：手機「加到主畫面」或瀏覽器清掉 cookie 時，登入頁可從 localStorage 補回
+    k, age = security.COOKIE, days * 86400
+    ls = f"localStorage.setItem('{k}','{tok}')" if tok else f"localStorage.removeItem('{k}')"
+    components.html(f"<script>try{{window.parent.document.cookie='{k}={tok}; path=/; max-age={age}; SameSite=Lax; Secure';"
+                    f"{ls}}}catch(e){{}}</script>", height=0)
+
+
+def restore_cookie() -> None:
+    """登入頁：cookie 不見但 localStorage 還有憑證 → 寫回 cookie 並重新載入（只試一次）。"""
+    import streamlit.components.v1 as components
+    k = security.COOKIE
+    components.html(f"<script>try{{const p=window.parent,t=localStorage.getItem('{k}');"
+                    f"if(t&&!sessionStorage.getItem('ts_restored')&&!p.document.cookie.includes('{k}=')){{"
+                    f"sessionStorage.setItem('ts_restored','1');"
+                    f"p.document.cookie='{k}='+t+'; path=/; max-age={security.SESSION_DAYS * 86400}; SameSite=Lax; Secure';"
+                    f"p.location.reload();}}}}catch(e){{}}</script>", height=0)
 
 
 def logout() -> None:
@@ -232,15 +246,21 @@ def logout() -> None:
 
 
 st.session_state.setdefault("uid", None)
-if st.session_state.pop("logout_cookie", False):
+_logging_out = st.session_state.pop("logout_cookie", False)
+if _logging_out:
     set_cookie("", 0)
 elif st.session_state.uid is None and (tok := get_cookie()):
     _u = security.resolve_session(store.load_users()["users"], tok)
     if _u:
         st.session_state.uid, st.session_state.session_tok = _u["user_id"], tok
-if st.session_state.pop("new_session", None) and st.session_state.get("session_tok"):
+if st.session_state.get("session_tok") and st.session_state.get("cookie_writes", 0) < 3:
+    # 登入後前幾次畫面都寫一次（手機較慢，第一次的寫入元件可能還沒執行就被換頁）
     set_cookie(st.session_state.session_tok, security.SESSION_DAYS)
+    st.session_state.cookie_writes = st.session_state.get("cookie_writes", 0) + 1
+st.session_state.pop("new_session", None)
 if st.session_state.uid is None:
+    if not _logging_out:
+        restore_cookie()
     top_bar()
     with st.container(key="ts_login"):
         st.markdown(f'<h2 style="text-align:center;color:{PRIMARY};margin:0">劉星數學教師系統</h2>'
