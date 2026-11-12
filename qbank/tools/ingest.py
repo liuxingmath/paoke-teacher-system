@@ -1,4 +1,4 @@
-"""把轉換好的題目（JSONL）檢查後寫入 data/qbank.sqlite（可重複執行）。
+"""把轉換好的題目（JSONL）檢查後寫入題庫（雲端資料庫或本機 data/qbank.sqlite，跟系統同一套設定；可重複執行）。
 
 用法：python -X utf8 qbank/tools/ingest.py qbank/inbox/<批次>.jsonl [--force]
 - 每行先經 validate.check；不合格的不寫入，列出原因。
@@ -20,11 +20,16 @@ SCHEMA = """create table if not exists questions (
   literacy integer, source text, source_detail text, status text, search_text text, json text, updated_at text)"""
 
 
-def connect() -> sqlite3.Connection:
+def connect():
+    """跟系統用同一套連線：有雲端設定（DATABASE_URL）就寫雲端資料庫，否則寫本機 data/qbank.sqlite。"""
+    sys.path.insert(0, str(ROOT))
+    import db
     DB.parent.mkdir(exist_ok=True)
-    con = sqlite3.connect(DB)
+    con = db.connect("qbank", path=DB)
     con.execute(SCHEMA)
     con.execute("create index if not exists ix_ch on questions(chapter_code)")
+    if db.is_pg():
+        print("寫入：雲端資料庫")
     return con
 
 
