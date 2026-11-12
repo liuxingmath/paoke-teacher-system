@@ -71,6 +71,8 @@ def main():
     prefix = "HL-JH-" if a.bank == "jh" else "HL-SH-"
     done = set() if a.include_done else existing_ids()
 
+    bank_name = Path(a.resource).name.replace("-resource.sqlite", "") or BANK_NAME[a.bank]  # 例：113上翰林國中數學題庫
+    on_disc = {r[0] for r in res.execute("select distinct itemId from ItemResources where name='content.webp'")}
     marks = ",".join("?" * len(smap))
     rows = meta.execute(f"select itemId, sectionId, \"order\" from ItemSections where sectionId in ({marks}) "
                         f"order by \"order\", itemId", list(smap)).fetchall()
@@ -86,7 +88,7 @@ def main():
         for iid, sids in per_item.items():
             if n >= a.limit:
                 break
-            if prefix + iid in done:
+            if prefix + iid in done or iid not in on_disc:  # 這片光碟沒有這題的原圖就略過（不同年度光碟題目不完全相同）
                 continue
             it = meta.execute("select difficulty, isLiteracy from Items where id=?", (iid,)).fetchone()
             if not it:
@@ -97,7 +99,7 @@ def main():
             know = sorted({smap[s][1] for s in sids if smap[s][1]})
             rec = {
                 "spec_version": "1.0", "id": prefix + iid, "source": "翰林題庫",
-                "source_detail": src[0] if src else "", "source_ref": {"bank": BANK_NAME[a.bank], "item_id": iid},
+                "source_detail": src[0] if src else "", "source_ref": {"bank": bank_name, "item_id": iid},
                 "subject": "數學", "grade_key": grade["key"], "chapter_code": a.chapter, "section_code": sec,
                 "knowledge": know, "qtype": QTYPE.get(ut[0] if ut else "", "混合"),
                 "difficulty": DIFF.get(it[0], "未分類"), "literacy": bool(it[1]),
