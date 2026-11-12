@@ -45,14 +45,25 @@ def chapter_index(code: str) -> tuple[dict, dict]:
 
 
 def existing_ids() -> set:
-    db = ROOT / "data" / "qbank.sqlite"
-    if not db.exists():
-        return set()
-    con = sqlite3.connect(db)
+    """已做過的題目：題庫（跟系統同一套連線，有雲端設定就查雲端）＋ Gemini／Claude 已交付但可能尚未匯入的檔案。"""
+    ids = set()
     try:
-        return {r[0] for r in con.execute("select id from questions")}
-    finally:
-        con.close()
+        import sys
+        sys.path.insert(0, str(ROOT))
+        import db
+        con = db.connect("qbank", path=ROOT / "data" / "qbank.sqlite")
+        try:
+            ids |= {r[0] for r in con.execute("select id from questions").fetchall()}
+        finally:
+            con.close()
+    except Exception as e:  # 題庫表尚未建立等
+        print(f"（讀不到題庫，只用交付檔判斷重複：{e}）")
+    proj = ROOT.parents[2]  # 劉星系統/
+    for p in list((proj / "output" / "gemini" / "qbank").glob("*.jsonl")) + list((proj / "output" / "claude" / "qbank").rglob("*.jsonl")):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                ids.add(json.loads(line)["id"])
+    return ids
 
 
 def main():
