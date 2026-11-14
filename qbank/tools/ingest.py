@@ -37,7 +37,7 @@ def search_text(item: dict) -> str:
     parts = [item.get("preamble", "")]
     for q in item["questions"]:
         parts += [q["stem"], *q["options"], *[str(a) for a in q["answer"]], q["solution"]]
-    return " ".join(parts)
+    return " ".join(str(p) for p in parts if p)  # 空欄位（None）略過
 
 
 def upsert(con, item: dict) -> None:

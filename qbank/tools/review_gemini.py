@@ -5,7 +5,7 @@
 - 與已審查章節（output/claude/qbank 及 done/）或同批前面章節重複的 id → 略過。
 - FIXES：對照原圖後的逐題修正（題號 → 欄位）。
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -34,6 +34,26 @@ FIXES = {
 }
 
 
+# 對照原圖修正數線：(題號, 第幾張圖) → 要覆蓋的 spec 欄位（值為 None 表示刪除該欄位）
+FIG_FIXES = {
+    ("HL-JH-051410c0", 1): {"points": [{"label": "A", "x": -6.8, "below": "-6 4/5"}, {"label": "B", "x": 16 / 3, "below": "5 1/3"}]},
+    ("HL-JH-03b87546", 1): {"minor": None, "note": "數線標示 -2、-1、0、1，A 點介於 -2 與 -1 之間"},  # 原圖 -2～-1 之間沒有等分刻度，畫出來會洩漏答案
+}
+
+
+_LIT_NL = re.compile(re.escape(chr(92)) + r"n(?![a-zA-Z])")  # 誤寫成「反斜線+n」兩個字元的換行（\neq 等 LaTeX 指令不動）
+
+
+def fix_newlines(o):
+    if isinstance(o, str):
+        return _LIT_NL.sub("\n", o)
+    if isinstance(o, list):
+        return [fix_newlines(x) for x in o]
+    if isinstance(o, dict):
+        return {k: fix_newlines(v) for k, v in o.items()}
+    return o
+
+
 def reviewed_ids() -> set:
     ids = set()
     for p in list(OUT.glob("*_reviewed.jsonl")) + list((OUT / "done").glob("*_reviewed.jsonl")):
@@ -45,9 +65,20 @@ def main(chapters: list[str]) -> None:
     seen = reviewed_ids()
     for ch in chapters:
         man = {}
-        for l in (BATCH / f"{ch}_gemini" / "manifest.jsonl").read_text(encoding="utf-8").splitlines():
+        bdir = BATCH / f"{ch}_gemini"
+        if not bdir.exists() and ch.endswith("_r2s"):  # 接手別人的批次（例如補完 Gemini 的 _r2 批次）
+            bdir = BATCH / f"{ch[:-1]}_gemini"
+        for l in (bdir / "manifest.jsonl").read_text(encoding="utf-8").splitlines():
             if l.strip():
                 m = json.loads(l); man[m["id"]] = m
+        # 品質關卡：數學式大量沒有 LaTeX（代表沒看圖、直接用文字資料轉換）→ 整章退回
+        rows = [json.loads(l) for l in (GEM / f"{ch}_gemini.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        import re
+        nomath = sum(1 for it in rows if "$" not in json.dumps([it.get("preamble"), it.get("questions")], ensure_ascii=False)
+                     and re.search(r"\d", json.dumps(it.get("questions"), ensure_ascii=False)))
+        if len(rows) >= 10 and nomath / len(rows) > 0.3:
+            print(f"{ch}: 退回，{nomath}/{len(rows)} 題沒有 LaTeX（疑似未依圖片轉換），不輸出")
+            continue
         out, skipped, restored = [], [], 0
         for l in (GEM / f"{ch}_gemini.jsonl").read_text(encoding="utf-8").splitlines():
             if not l.strip():
@@ -61,8 +92,21 @@ def main(chapters: list[str]) -> None:
                     notes.append(f"{k} 還原為 {m.get(k)}（Gemini 填 {it.get(k)}）"); it[k] = m.get(k); restored += 1
             if it["id"] in FIXES:
                 it.update(FIXES[it["id"]]); notes.append("依原圖修正內容")
+            for i, f in enumerate(it.get("figures") or [], 1):
+                if (it["id"], i) in FIG_FIXES:
+                    for k, v in FIG_FIXES[(it["id"], i)].items():
+                        if k == "note":
+                            f["note"] = v
+                        elif v is None:
+                            f["spec"].pop(k, None)
+                        else:
+                            f["spec"][k] = v
+                    notes.append(f"依原圖修正第 {i} 張數線")
             if any(s in str(q.get("answer")) for q in it["questions"] for s in ("如圖", "略")):
                 notes.append("作圖題答案圖待裁切")
+            it = fix_newlines(it)
+            if it.get("preamble") is None:
+                it["preamble"] = ""
             it["status"] = "待審"
             if notes:
                 it["review"]["notes"] = "｜".join([it["review"].get("notes", "")] + ["Claude 審查：" + "；".join(notes)]).strip("｜")

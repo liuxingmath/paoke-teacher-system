@@ -50,6 +50,10 @@ header, [data-testid="stHeader"] {{background: transparent !important; top: 3rem
 [data-testid="stExpandSidebarButton"] {{background:{PRIMARY} !important; color:#fff !important; border-radius:0 8px 8px 0 !important;}}
 [data-testid="stExpandSidebarButton"] * {{color:#fff !important;}}
 .block-container {{padding-top: 4.2rem;}}
+/* 數字卡片：欄位窄時自動縮小字體、可換行，不再被截成「NT$ …」 */
+[data-testid="stMetricValue"] {{font-size: clamp(1.15rem, 2.4vw, 2.1rem) !important;}}
+[data-testid="stMetricValue"] > div, [data-testid="stMetricLabel"] p {{white-space: normal !important; overflow: visible !important;
+  text-overflow: clip !important; word-break: break-word;}}
 .ts-bar {{position:fixed; top:0; left:0; right:0; height:3rem; z-index:1000100; background:{PRIMARY}; color:#fff;
   display:flex; align-items:center; justify-content:space-between; padding:0 1.25rem; font-size:.95rem; box-shadow:0 2px 6px rgba(0,0,0,.15);}}
 .ts-bar b {{font-size:1.1rem;}}

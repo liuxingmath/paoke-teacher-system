@@ -16,7 +16,14 @@ ALLOWED_CMDS = {"frac", "dfrac", "sqrt", "times", "div", "pm", "le", "ge", "leq"
                 "overline", "angle", "triangle", "parallel", "perp", "cong", "sim", "circ", "pi", "left", "right",
                 "begin", "end", "sin", "cos", "tan", "log", "lim", "sum", "int", "cdot", "quad", "qquad", "text",
                 "to", "infty", "alpha", "beta", "theta", "Delta", "because", "therefore", "Rightarrow", "ldots",
-                "cdots", "vec", "overrightarrow", "mid", "in", "notin", "cup", "cap", "varnothing", "%", ",", "{", "}"}
+                "cdots", "vec", "overrightarrow", "mid", "in", "notin", "cup", "cap", "varnothing", "%", ",", "{", "}",
+                # 高中常用（2026-11-14 擴充）
+                "mu", "sigma", "Sigma", "gamma", "lambda", "omega", "Omega", "phi", "varphi", "rho", "tau", "epsilon",
+                "varepsilon", "delta", "mathrm", "mathbb", "binom", "dbinom", "subset", "subseteq", "supset", "cot",
+                "sec", "csc", "ln", "exp", "prime", "dots", "square", "checkmark", "lfloor", "rfloor", "lceil",
+                "rceil", "langle", "rangle", "overarc", "widehat", "hat", "bar", "cdotp", "neg", "forall", "exists",
+                "Leftrightarrow", "Leftarrow", "iff", "leftarrow", "rightarrow", "max", "min", "det", "begin",
+                "displaystyle", "boxed", "underline", "not", "equiv", "propto", "nabla", "partial", "star", ";", "!"}
 REQUIRED = ["spec_version", "id", "source", "subject", "grade_key", "chapter_code", "qtype", "difficulty",
             "literacy", "questions", "status", "review"]
 
