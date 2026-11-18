@@ -86,7 +86,7 @@ def main(chapters: list[str]) -> None:
             it = json.loads(l)
             if it["id"] in seen:
                 skipped.append(it["id"]); continue
-            m, notes = man[it["id"]], []
+            m, notes = man.get(it["id"], it), []  # 批次被重抽覆蓋時，以題目本身欄位為準
             for k in KEYS:
                 if it.get(k) != m.get(k):
                     notes.append(f"{k} 還原為 {m.get(k)}（Gemini 填 {it.get(k)}）"); it[k] = m.get(k); restored += 1

@@ -379,8 +379,19 @@ BADGE = {"💬 聯絡": comm_ui.chat_unread(CTX), "🔔 通知": comm_ui.notif_u
          "🧾 薪資確認": len(PAY_TODO)}
 
 pages = [name for name, req in MENU if allowed(req)]
+# ---- 網址路由：?p=<代號>。重新整理、書籤、傳連結都會回到同一頁 ----
+SLUG = {"🏠 今日": "home", "💬 聯絡": "chat", "🔔 通知": "notify", "📅 我的課表與薪資": "schedule",
+        "🧾 薪資確認": "pay-confirm", "🧑‍🎓 班級學生與成績": "students", "🔁 調課代課": "swap",
+        "📚 備課模組": "prep", "📮 講義回報": "handout-report", "📈 教學進度": "progress", "📒 教學筆記": "notes",
+        "📝 題庫系統": "qbank", "🗓️ 排課管理": "timetable", "👥 教師與代課": "teachers", "🏫 補習班資料庫": "schools",
+        "⚙️ 學期與假日設定": "calendar", "💰 薪資總覽": "salary", "📊 儀表板": "dashboard", "📈 教師活動彙總": "activity",
+        "📥 資料匯入": "import", "📜 操作紀錄": "audit", "🔐 系統管理（權限）": "admin"}
+BY_SLUG = {v: k for k, v in SLUG.items()}
+_url_page = BY_SLUG.get(st.query_params.get("p", ""))
 if st.session_state.get("nav_to") in pages:  # 從通知或首頁跳轉
     st.session_state["menu"] = st.session_state.pop("nav_to")
+elif _url_page in pages and _url_page != st.session_state.get("_routed"):  # 網址指定的頁（含上一頁／下一頁）
+    st.session_state["menu"] = _url_page
 top_bar(f"{me['name']}｜{role_label(me['role'])}｜{sem['name']}")
 with st.sidebar:
     st.markdown(f"### {me['name']}")
@@ -423,6 +434,9 @@ with st.sidebar:
 if not page:
     st.info("您的帳號目前沒有任何功能權限，請聯絡系統管理員。")
     st.stop()
+if st.query_params.get("p") != SLUG.get(page):  # 換頁 → 網址只留新頁代號（舊頁的參數清掉）
+    st.query_params.from_dict({"p": SLUG.get(page, "home")})
+st.session_state["_routed"] = page
 
 
 def calendar_box():
