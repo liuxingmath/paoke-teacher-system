@@ -374,7 +374,11 @@ H = SimpleNamespace(me=me, users=USERS, users_doc=users_doc, sch=sch, today=TODA
                     name=lambda u: UBY.get(u, {"name": u or "（系統）"})["name"], notify=comm_ui.notify,
                     handout_users=lambda g: comm_ui.handout_users(CTX, g))
 PAY_TODO = ops_ui.pending_payroll(H)
-_TODO = (comm_ui.notif_unread(CTX) + len(PAY_TODO)
+# 已經有事務卡的頁面，相關通知不再重複計算（合併成一張卡）
+COVERED = ({"🔁 調課代課"} if has(me, "schedule_edit") and any(c["status"] == "pending" and c["created_by"] != me["user_id"]
+                                                          for c in sch.get("changes", [])) else set())     | ({"📮 講義回報"} if has(me, "report_review") and comm_ui.pending_reviews(CTX) else set())     | ({"🧾 薪資確認"} if PAY_TODO else set())
+_TODO = (sum(1 for n in sch.get("notifs", []) if n["user_id"] == me["user_id"] and not n["read"] and n["page"] not in COVERED)
+         + len(PAY_TODO)
          + (sum(c["status"] == "pending" and c["created_by"] != me["user_id"] for c in sch.get("changes", []))
             if has(me, "schedule_edit") else 0)
          + (comm_ui.pending_reviews(CTX) if has(me, "report_review") else 0)
@@ -1813,7 +1817,7 @@ def inbox_cards() -> list[dict]:
                 cards.append(dict(kind="帳號", title=f"{UBY.get(r['user_id'], {'name': r['user_id']})['name']} 忘記密碼",
                                   body="需要幫他重設密碼", ts=r["ts"], page="🔐 系統管理（權限）", act="go"))
     for n in sch.get("notifs", []):
-        if n["user_id"] == uid and not n["read"]:
+        if n["user_id"] == uid and not n["read"] and n["page"] not in COVERED:
             cards.append(dict(kind="通知", title=n["title"], body=n.get("body", ""), ts=n["ts"], page=n["page"],
                               obj=n, act="notif"))
     return sorted(cards, key=lambda c: c["ts"], reverse=True)
@@ -1832,6 +1836,14 @@ def page_inbox():
         comm_ui.page_chat(CTX)
         return
     if True:
+        dup = [n for n in sch.get("notifs", []) if n["user_id"] == me["user_id"] and not n["read"] and n["page"] in COVERED]
+        if dup:  # 已有事務卡代表這些事 → 通知直接算已讀，處理完也不會再冒出舊通知
+            for n in dup:
+                n["read"] = True
+            try:
+                store.save_school(sch)
+            except store.Conflict:
+                pass
         cards = inbox_cards()
         st.caption("需要你處理或跟你有關的事都集中在這裡，處理完就會消失。閒聊、臨時聯絡照常用 LINE 即可。")
         if not cards:
