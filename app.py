@@ -374,7 +374,12 @@ H = SimpleNamespace(me=me, users=USERS, users_doc=users_doc, sch=sch, today=TODA
                     name=lambda u: UBY.get(u, {"name": u or "（系統）"})["name"], notify=comm_ui.notify,
                     handout_users=lambda g: comm_ui.handout_users(CTX, g))
 PAY_TODO = ops_ui.pending_payroll(H)
-BADGE = {"💬 聯絡": comm_ui.chat_unread(CTX), "🔔 通知": comm_ui.notif_unread(CTX),
+_TODO = (comm_ui.notif_unread(CTX) + len(PAY_TODO)
+         + (sum(c["status"] == "pending" and c["created_by"] != me["user_id"] for c in sch.get("changes", []))
+            if has(me, "schedule_edit") else 0)
+         + (comm_ui.pending_reviews(CTX) if has(me, "report_review") else 0)
+         + (sum(r["status"] == "待處理" for r in sch.get("pw_requests", [])) if has(me, "perm_admin") else 0))
+BADGE = {"💬 聯絡": comm_ui.chat_unread(CTX) + _TODO, "🔔 通知": comm_ui.notif_unread(CTX),
          "📮 講義回報": comm_ui.pending_reviews(CTX) if has(me, "report_review") else 0,
          "🧾 薪資確認": len(PAY_TODO)}
 
@@ -1777,9 +1782,98 @@ def page_admin():
             store.save_users(users_doc); st.rerun()
 
 
+# ================= 事務卡片（聯絡頁主畫面） =================
+def inbox_cards() -> list[dict]:
+    """把散在各頁、等我處理或跟我有關的事，整理成卡片。每張：kind, title, body, ts, page, actions。"""
+    cards = []
+    cls_by = {c["id"]: c for c in sch["classes"]}
+    uid = me["user_id"]
+    for c in sch.get("changes", []):
+        if c["status"] != "pending":
+            continue
+        who = UBY.get(c["created_by"], {"name": c["created_by"]})["name"]
+        if has(me, "schedule_edit") and c["created_by"] != uid:
+            cards.append(dict(kind="調課代課", title=f"{who} 申請{c['type']}", body=change_text(c, cls_by, plain=True),
+                              ts=c["created_at"], page="🔁 調課代課", obj=c, act="review_change"))
+        elif c["created_by"] == uid:
+            cards.append(dict(kind="調課代課", title=f"我的{c['type']}申請：等待審核", body=change_text(c, cls_by, plain=True),
+                              ts=c["created_at"], page="🔁 調課代課", obj=c, act="waiting"))
+    if has(me, "report_review"):
+        n = comm_ui.pending_reviews(CTX)
+        if n:
+            cards.append(dict(kind="講義回報", title=f"{n} 則講義問題回報待審核", body="老師回報的講義錯誤或建議",
+                              ts=max((r.get("ts", "") for r in sch.get("reports", []) if r["status"] == "待審核"), default=""),
+                              page="📮 講義回報", act="go"))
+    for m in PAY_TODO:
+        cards.append(dict(kind="薪資", title=f"{m} 月薪資明細待確認", body="請核對本月鐘點與金額，有問題可直接回報",
+                          ts=f"{m}-28", page="🧾 薪資確認", act="go"))
+    if has(me, "perm_admin"):
+        for r in sch.get("pw_requests", []):
+            if r["status"] == "待處理":
+                cards.append(dict(kind="帳號", title=f"{UBY.get(r['user_id'], {'name': r['user_id']})['name']} 忘記密碼",
+                                  body="需要幫他重設密碼", ts=r["ts"], page="🔐 系統管理（權限）", act="go"))
+    for n in sch.get("notifs", []):
+        if n["user_id"] == uid and not n["read"]:
+            cards.append(dict(kind="通知", title=n["title"], body=n.get("body", ""), ts=n["ts"], page=n["page"],
+                              obj=n, act="notif"))
+    return sorted(cards, key=lambda c: c["ts"], reverse=True)
+
+
+KIND_COLOR = {"調課代課": "#e76f51", "講義回報": "#4c8bf5", "薪資": "#2a9d8f", "帳號": "#9b59b6", "通知": "#6c757d"}
+
+
+def page_inbox():
+    n_task, n_chat = len(inbox_cards()), comm_ui.chat_unread(CTX)
+    view = st.segmented_control("檢視", ["📋 事務", "💬 聊天"], key="inbox_view", label_visibility="collapsed",
+                                default="💬 聊天" if st.query_params.get("g") else "📋 事務",
+                                format_func=lambda v: v + (f"（{n_task}）" if v == "📋 事務" and n_task else
+                                                           f"（{n_chat}）" if v == "💬 聊天" and n_chat else "")) or "📋 事務"
+    if view == "💬 聊天":
+        comm_ui.page_chat(CTX)
+        return
+    if True:
+        cards = inbox_cards()
+        st.caption("需要你處理或跟你有關的事都集中在這裡，處理完就會消失。閒聊、臨時聯絡照常用 LINE 即可。")
+        if not cards:
+            st.success("目前沒有待處理的事 🎉")
+        notifs = [c for c in cards if c["act"] == "notif"]
+        if len(notifs) > 1 and st.button(f"通知全部標為已讀（{len(notifs)}）"):
+            for c in notifs:
+                c["obj"]["read"] = True
+            store.save_school(sch); st.rerun()
+        cls_by = {c["id"]: c for c in sch["classes"]}
+        for i, c in enumerate(cards):
+            with st.container(border=True):
+                st.markdown(f'<span style="background:{KIND_COLOR.get(c["kind"], "#888")};color:#fff;border-radius:999px;'
+                            f'padding:1px 9px;font-size:.75rem">{c["kind"]}</span>　**{c["title"]}**　'
+                            f'<span style="opacity:.55;font-size:.78rem">{comm_ui.short_time(c["ts"]) if "T" in c["ts"] else c["ts"]}</span>',
+                            unsafe_allow_html=True)
+                if c["body"]:
+                    st.caption(c["body"])
+                b = st.columns([1, 1, 1.4, 2])
+                if c["act"] == "review_change":
+                    x = c["obj"]
+                    for col, stt, word in ((b[0], "approved", "核准"), (b[1], "rejected", "駁回")):
+                        if col.button(word, key=f"ib_{stt}_{x['id']}", type="primary" if stt == "approved" else "secondary",
+                                      width="stretch"):
+                            x.update(status=stt, reviewed_by=me["user_id"])
+                            comm_ui.notify(sch, change_people(x, cls_by) - {me["user_id"]}, f"{x['type']}申請已{word}",
+                                           change_text(x, cls_by, plain=True), "🔁 調課代課")
+                            store.save_school(sch); st.rerun()
+                elif c["act"] == "notif":
+                    if b[0].button("✓ 知道了", key=f"ib_rd_{i}", width="stretch"):
+                        c["obj"]["read"] = True; store.save_school(sch); st.rerun()
+                elif c["act"] == "waiting":
+                    b[0].markdown("<span style='opacity:.6'>⏳ 審核中</span>", unsafe_allow_html=True)
+                if b[2].button("查看詳情 ↗", key=f"ib_go_{i}", width="stretch"):
+                    if c["act"] == "notif":
+                        c["obj"]["read"] = True; store.save_school(sch)
+                    st.session_state["nav_to"] = c["page"]; st.rerun()
+
+
 ROUTES = {
     "🏠 今日": page_today,
-    "💬 聯絡": lambda: comm_ui.page_chat(CTX), "🔔 通知": lambda: comm_ui.page_notifs(CTX),
+    "💬 聯絡": page_inbox, "🔔 通知": lambda: comm_ui.page_notifs(CTX),
     "📮 講義回報": lambda: comm_ui.page_report(CTX), "📒 教學筆記": lambda: comm_ui.page_notes(CTX),
     "🧾 薪資確認": lambda: ops_ui.page_payroll(H), "📜 操作紀錄": lambda: ops_ui.page_audit(H), "📈 教師活動彙總": lambda: ops_ui.page_activity(H),
     "📊 儀表板": lambda: (ops_ui.page_dashboard(H), st.subheader("💾 雲端用量"), usage_box(compact=False)), "📥 資料匯入": lambda: ops_ui.page_import(H),
