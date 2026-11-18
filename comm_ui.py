@@ -8,7 +8,8 @@
 資料存在 system.sqlite（store.py 的 groups、messages、reads、reports、notifs、notes）。
 """
 from __future__ import annotations
-import datetime, io, json
+import datetime
+import re, io, json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -215,7 +216,7 @@ def human_size(n: int) -> str:
     return f"{n / 1024 / 1024:.1f} MB" if n >= 1024 * 1024 else f"{max(1, n // 1024)} KB"
 
 
-def bubble(ctx: Ctx, m: dict, mine: bool) -> None:
+def bubble(ctx: Ctx, m: dict, mine: bool, reads: int = 0, kind: str = "") -> None:
     who = name(ctx, m["user_id"])
     t = short_time(m["ts"]).split(" ")[-1]
     if m.get("photo"):
@@ -232,8 +233,9 @@ def bubble(ctx: Ctx, m: dict, mine: bool) -> None:
     av = "" if mine else (f'<div class="ln-av" style="background:{AV_COLORS[hash(m["user_id"]) % len(AV_COLORS)]}">'
                           f'{_esc(who[:1])}</div>')
     nm = "" if mine else f'<div class="ln-name">{_esc(who)}</div>'
+    rd = "" if not (mine and reads) else ("已讀<br>" if kind == "teacher" else f"已讀 {reads}<br>")
     st.markdown(f'<div id="m-{m["id"]}" class="ln-row{" me" if mine else ""}">{av}<div class="ln-col">{nm}'
-                f'<div class="ln-line"><div class="ln-bub {cls}">{inner}</div><span class="ln-time">{t}</span></div>{cap}'
+                f'<div class="ln-line"><div class="ln-bub {cls}">{inner}</div><span class="ln-time">{rd}{t}</span></div>{cap}'
                 f'</div></div>', unsafe_allow_html=True)
     if m.get("file"):
         cols = st.columns([5, 1.3]) if mine else st.columns([0.45, 1.3, 5])
@@ -288,77 +290,179 @@ def group_notebook(ctx: Ctx, g: dict, admin: bool) -> None:
                 notes.remove(n); store.save_school(ctx.sch); st.rerun()
 
 
+LIST_CSS = """<style>
+.st-key-chat_list, .st-key-chat_list_open {border-right:1px solid rgba(128,128,128,.25); padding-right:6px;}
+[class*="st-key-cl_"] {position:relative; border-radius:10px; gap:0 !important;}
+[class*="st-key-cl_"]:hover {background:rgba(128,128,128,.12);}
+[class*="st-key-clb_"] {position:absolute !important; inset:0; z-index:3; width:100% !important;}
+[class*="st-key-clb_"] div, [class*="st-key-clb_"] button {width:100% !important; height:100% !important;}
+[class*="st-key-clb_"] button {opacity:0; min-height:0; cursor:pointer;}
+.cl-row {display:flex; gap:10px; align-items:center; padding:8px 6px;}
+.cl-av {width:44px; height:44px; border-radius:50%; color:#fff; font-weight:700; display:flex; align-items:center;
+  justify-content:center; flex:none; font-size:1.15rem;}
+.cl-mid {flex:1; min-width:0;}
+.cl-name {font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.cl-prev {font-size:.82rem; opacity:.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.cl-side {display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none;}
+.cl-time {font-size:.72rem; opacity:.6;}
+.cl-badge {background:#06c755; color:#fff; font-size:.72rem; font-weight:700; border-radius:999px; padding:1px 7px;}
+.room-head {font-weight:700; font-size:1.1rem;}
+.room-sub {font-size:.8rem; opacity:.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.ln-read {font-size:.66rem; color:#26364a; white-space:nowrap; text-align:right;}
+.st-key-chat_box {height:calc(100dvh - 330px) !important; min-height:320px;}
+.st-key-chat_back {display:none;}
+.st-key-room_head [data-testid="stHorizontalBlock"] {flex-wrap:nowrap !important;}
+.st-key-room_head [data-testid="stColumn"] {min-width:0 !important; width:auto !important; flex:1 1 auto !important;}
+.st-key-room_head [data-testid="stColumn"]:first-child, .st-key-room_head [data-testid="stColumn"]:last-child {flex:0 0 auto !important;}
+@media (max-width: 640px) {
+  .st-key-chat_list_open, .st-key-chat_empty {display:none !important;}
+  .st-key-chat_back {display:block;}
+  .st-key-chat_list {border-right:none;}
+  .st-key-chat_box {height:calc(100dvh - 290px) !important;}
+}
+</style>"""
+
+
+def _preview(m: dict | None) -> str:
+    if not m:
+        return "還沒有訊息"
+    if m.get("photo"):
+        return "傳送了照片"
+    if m.get("file"):
+        return f"傳送了檔案：{m.get('file_name', '')}"
+    return (m.get("text") or "").replace("\n", " ")
+
+
+def _list_time(ts: str) -> str:
+    t = datetime.datetime.fromisoformat(ts)
+    d = (datetime.date.today() - t.date()).days
+    return f"{t:%H:%M}" if d == 0 else ("昨天" if d == 1 else f"{t:%m/%d}")
+
+
+def _open(gid: str) -> None:
+    st.query_params["g"] = gid
+
+
+def _close() -> None:
+    st.query_params.pop("g", None)
+
+
+def chat_list(ctx: Ctx, gs: list, cur: str) -> None:
+    me = ctx.me["user_id"]
+    last = {}
+    for m in ctx.sch.get("messages", []):
+        if m["group_id"] not in last or m["ts"] > last[m["group_id"]]["ts"]:
+            last[m["group_id"]] = m
+    # 像 LINE：最近有訊息的聊天排上面
+    gs = sorted(gs, key=lambda g: last.get(g["id"], {}).get("ts", g.get("created_at", "")), reverse=True)
+    for g in gs:
+        joined = g["kind"] == "all" or me in g["members"]
+        n = unread_in(ctx, g["id"]) if joined and g["id"] != cur else 0
+        lm = last.get(g["id"])
+        icon = "📢" if g["kind"] == "all" else _esc((re.sub(r"^[（(][^）)]*[）)]", "", g["name"]).strip() or g["name"])[:1])
+        color = "#f5a623" if g["kind"] == "all" else AV_COLORS[sum(map(ord, g["id"])) % len(AV_COLORS)]
+        who = (("我" if lm["user_id"] == me else name(ctx, lm["user_id"])) + "：") if lm else ""
+        badge = f'<span class="cl-badge">{n}</span>' if n else ""
+        with st.container(key=f"cl_{g['id']}"):
+            st.markdown(
+                f'<div class="cl-row"><div class="cl-av" style="background:{color}">{icon}</div>'
+                f'<div class="cl-mid"><div class="cl-name">{_esc(g["name"])}{"" if joined else "（未加入）"}</div>'
+                f'<div class="cl-prev">{_esc(who + _preview(lm))}</div></div>'
+                f'<div class="cl-side"><span class="cl-time">{_list_time(lm["ts"]) if lm else ""}</span>{badge}</div></div>',
+                unsafe_allow_html=True)
+            st.button("開啟", key=f"clb_{g['id']}", on_click=_open, args=(g["id"],))
+    if cur:  # 標示目前開啟的聊天
+        st.markdown(f"<style>.st-key-cl_{cur}{{background:rgba(76,139,245,.16)}}</style>", unsafe_allow_html=True)
+
+
+def read_count(sch: dict, g: dict, m: dict, me: str) -> int:
+    readers = {r["id"].split("|")[0] for r in sch.get("reads", [])
+               if r["id"].endswith("|" + g["id"]) and r["ts"] >= m["ts"]}
+    readers.discard(me)
+    if g["kind"] != "all":
+        readers &= set(g["members"])
+    return len(readers)
+
+
 def page_chat(ctx: Ctx) -> None:
-    st.title("聯絡")
     ensure_all_group(ctx)
     gs = visible_groups(ctx)
     me = ctx.me["user_id"]
     admin = ctx.has(ctx.me, "chat_admin")
     ids = [g["id"] for g in gs]
-    if st.session_state.get("chat_goto") in ids:
-        st.session_state["chat_g"] = st.session_state.pop("chat_goto")
+    if st.session_state.get("chat_goto") in ids:  # 從通知跳轉
+        st.query_params["g"] = st.session_state.pop("chat_goto")
+    gid = st.query_params.get("g", "")
+    if gid not in ids:
+        gid = ""
+    st.markdown(CHAT_CSS + LIST_CSS, unsafe_allow_html=True)
 
-    def label(gid):
-        g = next(x for x in gs if x["id"] == gid)
-        n = unread_in(ctx, gid) if (g["kind"] == "all" or me in g["members"]) else 0
-        if gid == st.session_state.get("chat_g"):
-            n = 0  # 正在看的群組一打開就算已讀
-        tag = "📢 " if g["kind"] == "all" else "👥 "
-        watch = "（未加入）" if g["kind"] != "all" and me not in g["members"] else ""
-        return f"{tag}{g['name']}{watch}" + (f"　🔴 {n}" if n else "")
+    left, right = st.columns([1, 2.3], gap="small")
+    with left:
+        with st.container(key="chat_list_open" if gid else "chat_list"):
+            h1, h2 = st.columns([3, 1], vertical_alignment="center")
+            h1.markdown("### 聊天")
+            if admin:
+                with h2.popover("⚙", help="群組總覽／建立群組"):
+                    admin_overview(ctx, gs)
+                    create_group(ctx, me)
+            chat_list(ctx, gs, gid)
+    with right:
+        if not gid:
+            with st.container(key="chat_empty"):
+                st.markdown("<div style='text-align:center;opacity:.55;margin-top:30vh'>從左邊選一個聊天</div>",
+                            unsafe_allow_html=True)
+            return
+        chat_room(ctx, next(x for x in gs if x["id"] == gid), me, admin)
 
-    if admin:
-        msgs_all = ctx.sch.get("messages", [])
-        with st.expander(f"📋 群組總覽（{len(gs)} 個群組）"):
-            st.dataframe(pd.DataFrame([{
-                "群組": g["name"], "類型": {"all": "全體", "teacher": "教師聯絡", "group": "自訂"}.get(g["kind"], g["kind"]),
-                "成員數": "全體" if g["kind"] == "all" else f"{len(g['members'])} 人",
-                "訊息數": sum(m["group_id"] == g["id"] for m in msgs_all),
-                "最後訊息": (lambda ts: short_time(ts) if ts else "—")(max((m["ts"] for m in msgs_all if m["group_id"] == g["id"]), default="")),
-                "我是否成員": "✔" if g["kind"] == "all" or me in g["members"] else "（管理檢視）"} for g in gs]),
-                hide_index=True, width="stretch")
-    gid = st.selectbox("群組", ids, format_func=label, key="chat_g")
-    g = next(x for x in gs if x["id"] == gid)
-    if (g["kind"] == "all" or me in g["members"]) and unread_in(ctx, gid):
+
+def chat_room(ctx: Ctx, g: dict, me: str, admin: bool) -> None:
+    gid = g["id"]
+    joined = g["kind"] == "all" or me in g["members"]
+    if joined and unread_in(ctx, gid):
         last = max(m["ts"] for m in ctx.sch.get("messages", []) if m["group_id"] == gid)
         mark_read(ctx.sch, me, gid, last)
-        st.rerun()  # 讓左側功能表與群組選單的紅點立刻消失
-    members = [name(ctx, u) for u in g["members"]] if g["kind"] != "all" else ["全體成員"]
-    st.caption(f"成員：{'、'.join(members)}")
-
+        st.rerun()  # 讓功能表與列表的紅點立刻消失
+    n_mem = len(active_users(ctx)) if g["kind"] == "all" else len(g["members"])
+    head = st.container(key="room_head")
+    c0, c1, c2 = head.columns([0.7, 5, 2.4], vertical_alignment="center")
+    with c0:
+        with st.container(key="chat_back"):
+            st.button("‹", key="chat_back_btn", on_click=_close, help="回聊天列表")
+    sub = "全體成員" if g["kind"] == "all" else "、".join(name(ctx, u) for u in g["members"])
+    c1.markdown(f'<div class="room-head">{_esc(g["name"])}（{n_mem}）</div><div class="room-sub">{_esc(sub)}</div>',
+                unsafe_allow_html=True)
+    with c2:
+        view = st.segmented_control("檢視", ["聊天", "記事本"], default="聊天", key=f"chat_view_{gid}",
+                                    label_visibility="collapsed") or "聊天"
     pinned = next((m for m in ctx.sch.get("messages", []) if m["id"] == g.get("pinned")), None)
     if pinned:
-        c1, c2 = st.columns([6, 1], vertical_alignment="center")
-        c1.info(f"📌 **置頂**　{name(ctx, pinned['user_id'])}：{pinned['text']}")
-        if c2.button("前往 ↗", key=f"pin_go_{gid}", width="stretch"):
-            st.session_state["chat_view"] = "💬 聊天"
+        p1, p2 = st.columns([6, 1], vertical_alignment="center")
+        p1.info(f"📌 {name(ctx, pinned['user_id'])}：{pinned['text']}")
+        if p2.button("前往", key=f"pin_go_{gid}", width="stretch"):
             st.session_state["chat_jump"] = pinned["id"]
-
-    st.markdown(CHAT_CSS, unsafe_allow_html=True)
-    view = st.segmented_control("檢視", ["💬 聊天", "📒 記事本"], default="💬 聊天", key="chat_view",
-                                label_visibility="collapsed") or "💬 聊天"
-    if view == "📒 記事本":
+    if view == "記事本":
         group_notebook(ctx, g, admin)
         return
 
-    @st.fragment(run_every=15)
+    @st.fragment(run_every=5)
     def messages_view():
-        fresh = store.load_school(max_age=0)  # 聊天要即時：每次都確認有沒有新訊息  # 每 15 秒檢查新訊息（沒有新訊息時只查一個數字，幾乎不耗資源）
-        msgs = [m for m in fresh.get("messages", []) if m["group_id"] == gid]
-        msgs.sort(key=lambda m: m["ts"])
-        if not msgs:
-            st.caption("還沒有訊息。")
+        fresh = store.load_school(max_age=0)  # 每 5 秒檢查新訊息與已讀
+        msgs = sorted([m for m in fresh.get("messages", []) if m["group_id"] == gid], key=lambda m: m["ts"])
         with st.container(height=520, border=False, key="chat_box"):
+            if not msgs:
+                st.caption("還沒有訊息，說聲嗨吧。")
             day = ""
             jump = st.session_state.get("chat_jump")
             ji = next((i for i, m in enumerate(msgs) if m["id"] == jump), None)
-            for m in msgs[min(ji, len(msgs) - 60) if ji is not None else -60:]:
+            for m in msgs[max(0, min(ji, len(msgs) - 80)) if ji is not None else -80:]:
                 d = m["ts"][:10]
                 if d != day:
                     day = d
                     st.markdown(f'<div class="ln-day"><span>{d[5:].replace("-", "/")}</span></div>', unsafe_allow_html=True)
-                bubble(ctx, m, m["user_id"] == me)
-        import streamlit.components.v1 as components  # 像 LINE 一樣，打開就停在最新訊息
+                mine = m["user_id"] == me
+                bubble(ctx, m, mine, read_count(fresh, g, m, me) if mine else 0, g["kind"])
+        import streamlit.components.v1 as components  # 打開就停在最新訊息
         jid = st.session_state.pop("chat_jump", "") or ""
         seen_key = f"chat_seen_{gid}"
         if not jid and st.session_state.get(seen_key) == len(msgs):
@@ -368,15 +472,14 @@ def page_chat(ctx: Ctx) -> None:
             if(!b) return; const t=D.getElementById('m-{jid}');
             if(t){{t.scrollIntoView({{block:'center'}}); t.classList.add('ln-flash');}}
             else {{b.scrollTop=b.scrollHeight; [...b.querySelectorAll('*')].forEach(e=>{{if(e.scrollHeight>e.clientHeight+5)e.scrollTop=e.scrollHeight}})}}}},300)</script>""", height=0)
-        if msgs and (g["kind"] == "all" or me in g["members"]):
+        if msgs and joined:
             mark_read(fresh, me, gid, msgs[-1]["ts"])
 
-    st.session_state.pop(f"chat_seen_{gid}", None)  # 整頁重跑（剛進來、切群組、送出）一律捲到最新
+    st.session_state.pop(f"chat_seen_{gid}", None)  # 剛進來、送出後一律捲到最新
     messages_view()
 
-    can_post = g["kind"] == "all" or me in g["members"]
-    if can_post:
-        sent = st.chat_input("輸入訊息…", key=f"chat_in_{gid}", accept_file="multiple",
+    if joined:
+        sent = st.chat_input("輸入訊息…（＋ 可傳照片或檔案）", key=f"chat_in_{gid}", accept_file="multiple",
                              file_type=PHOTO_EXT + FILE_EXT, max_upload_size=MAX_FILE // (1024 * 1024))
         if sent:
             text = (sent.text or "").strip()[:2000]
@@ -388,68 +491,86 @@ def page_chat(ctx: Ctx) -> None:
             if text or sent.files:
                 store.save_school(ctx.sch)
                 st.rerun()
-        st.caption("按輸入框左邊的 ＋ 可以傳照片或檔案（單檔 20 MB 以內）。📚 講義請由幹部派到各老師的「備課模組」，不要在群組傳；"
-                   "要長期保存的重點請放「📒 記事本」或「教學筆記」。")
     else:
         st.caption("您以管理身分檢視這個群組，未加入成員，無法發言。")
-
     if admin:
-        with st.expander("⚙️ 群組管理（幹部）"):
-            recent = [m for m in ctx.sch.get("messages", []) if m["group_id"] == gid][-20:]
-            if recent:
-                pid = st.selectbox("置頂公告", [""] + [m["id"] for m in recent], key=f"pin_{gid}",
-                                   index=([""] + [m["id"] for m in recent]).index(g.get("pinned", "")) if g.get("pinned", "") in [m["id"] for m in recent] else 0,
-                                   format_func=lambda i: "（不置頂）" if not i else
-                                   (lambda m: f"{name(ctx, m['user_id'])}：{m['text'][:30]}")(next(x for x in recent if x["id"] == i)))
-                if st.button("更新置頂", key=f"pinb_{gid}"):
-                    g["pinned"] = pid; store.save_school(ctx.sch); st.rerun()
-            if g["kind"] != "all":
-                act = active_users(ctx)
-                nm = st.text_input("群組名稱", g["name"], key=f"gname_{gid}")
-                mem = st.multiselect("成員", [u["user_id"] for u in act], default=[m for m in g["members"] if m in ctx.uby],
-                                     format_func=lambda u: name(ctx, u), key=f"gmem_{gid}")
-                c1, c2 = st.columns(2)
-                if c1.button("儲存群組設定", key=f"gsave_{gid}", type="primary", width="stretch"):
-                    added = set(mem) - set(g["members"])
-                    g.update(name=nm.strip() or g["name"], members=mem)
-                    notify(ctx.sch, added, "您被加入群組", f"「{g['name']}」", "💬 聯絡")
-                    store.save_school(ctx.sch); st.rerun()
-                if c2.button("封存群組", key=f"garch_{gid}", width="stretch"):
-                    g["archived"] = True; store.save_school(ctx.sch); st.rerun()
+        with st.expander("⚙ 群組設定（幹部）"):
+            group_settings(ctx, g)
 
-        with st.expander("＋ 建立群組（幹部）"):
-            act = active_users(ctx)
-            leaders = [u["user_id"] for u in act if ctx.has(u, "chat_admin")]
-            mode = st.radio("類型", ["教師聯絡群組（幹部＋一位老師）", "自訂群組"], key="gnew_mode", horizontal=True)
-            if mode.startswith("教師"):
-                tch = [u["user_id"] for u in act if u["role"] == "teacher"]
-                if not tch:
-                    st.caption("目前沒有跑課教師帳號。")
-                else:
-                    t = st.selectbox("老師", tch, format_func=lambda u: name(ctx, u), key="gnew_t")
-                    mem = sorted(set(leaders) | {t})
-                    st.caption("成員：" + "、".join(name(ctx, u) for u in mem))
-                    if st.button("建立", key="gnew_tgo", type="primary"):
-                        new = {"id": store.uid("G"), "name": f"{name(ctx, t)}・聯絡", "kind": "teacher", "members": mem,
-                               "created_by": me, "created_at": now(), "archived": False, "pinned": ""}
-                        ctx.sch.setdefault("groups", []).append(new)
-                        notify(ctx.sch, [m for m in mem if m != me], "您被加入群組", f"「{new['name']}」", "💬 聯絡")
-                        store.save_school(ctx.sch)
-                        st.session_state["chat_goto"] = new["id"]; st.rerun()
-            else:
-                nm = st.text_input("群組名稱", key="gnew_name", placeholder="例：國一教學組")
-                mem = st.multiselect("成員", [u["user_id"] for u in act], default=[me], format_func=lambda u: name(ctx, u),
-                                     key="gnew_mem")
-                if st.button("建立", key="gnew_go", type="primary", disabled=not nm.strip()):
-                    new = {"id": store.uid("G"), "name": nm.strip(), "kind": "group", "members": sorted(set(mem) | {me}),
-                           "created_by": me, "created_at": now(), "archived": False, "pinned": ""}
-                    ctx.sch.setdefault("groups", []).append(new)
-                    notify(ctx.sch, [m for m in new["members"] if m != me], "您被加入群組", f"「{new['name']}」", "💬 聯絡")
-                    store.save_school(ctx.sch)
-                    st.session_state["chat_goto"] = new["id"]; st.rerun()
+
+def admin_overview(ctx: Ctx, gs: list) -> None:
+    me = ctx.me["user_id"]
+    msgs_all = ctx.sch.get("messages", [])
+    st.markdown("**群組總覽**")
+    st.dataframe(pd.DataFrame([{
+        "群組": g["name"], "類型": {"all": "全體", "teacher": "教師聯絡", "group": "自訂"}.get(g["kind"], g["kind"]),
+        "成員數": "全體" if g["kind"] == "all" else f"{len(g['members'])} 人",
+        "訊息數": sum(m["group_id"] == g["id"] for m in msgs_all),
+        "我是否成員": "✔" if g["kind"] == "all" or me in g["members"] else "（管理檢視）"} for g in gs]),
+        hide_index=True, width="stretch")
+
+
+def group_settings(ctx: Ctx, g: dict) -> None:
+    gid = g["id"]
+    recent = [m for m in ctx.sch.get("messages", []) if m["group_id"] == gid][-20:]
+    if recent:
+        pid = st.selectbox("置頂公告", [""] + [m["id"] for m in recent], key=f"pin_{gid}",
+                           index=([""] + [m["id"] for m in recent]).index(g.get("pinned", "")) if g.get("pinned", "") in [m["id"] for m in recent] else 0,
+                           format_func=lambda i: "（不置頂）" if not i else
+                           (lambda m: f"{name(ctx, m['user_id'])}：{m['text'][:30]}")(next(x for x in recent if x["id"] == i)))
+        if st.button("更新置頂", key=f"pinb_{gid}"):
+            g["pinned"] = pid; store.save_school(ctx.sch); st.rerun()
+    if g["kind"] != "all":
+        act = active_users(ctx)
+        nm = st.text_input("群組名稱", g["name"], key=f"gname_{gid}")
+        mem = st.multiselect("成員", [u["user_id"] for u in act], default=[m for m in g["members"] if m in ctx.uby],
+                             format_func=lambda u: name(ctx, u), key=f"gmem_{gid}")
+        c1, c2 = st.columns(2)
+        if c1.button("儲存群組設定", key=f"gsave_{gid}", type="primary", width="stretch"):
+            added = set(mem) - set(g["members"])
+            g.update(name=nm.strip() or g["name"], members=mem)
+            notify(ctx.sch, added, "您被加入群組", f"「{g['name']}」", "💬 聯絡")
+            store.save_school(ctx.sch); st.rerun()
+        if c2.button("封存群組", key=f"garch_{gid}", width="stretch"):
+            g["archived"] = True; store.save_school(ctx.sch); st.rerun()
+
+
+def create_group(ctx: Ctx, me: str) -> None:
+    st.markdown("**建立群組**")
+    act = active_users(ctx)
+    leaders = [u["user_id"] for u in act if ctx.has(u, "chat_admin")]
+    mode = st.radio("類型", ["教師聯絡群組（幹部＋一位老師）", "自訂群組"], key="gnew_mode", horizontal=True)
+    if mode.startswith("教師"):
+        tch = [u["user_id"] for u in act if u["role"] == "teacher"]
+        if not tch:
+            st.caption("目前沒有跑課教師帳號。")
+        else:
+            t = st.selectbox("老師", tch, format_func=lambda u: name(ctx, u), key="gnew_t")
+            mem = sorted(set(leaders) | {t})
+            st.caption("成員：" + "、".join(name(ctx, u) for u in mem))
+            if st.button("建立", key="gnew_tgo", type="primary"):
+                new = {"id": store.uid("G"), "name": f"{name(ctx, t)}・聯絡", "kind": "teacher", "members": mem,
+                       "created_by": me, "created_at": now(), "archived": False, "pinned": ""}
+                ctx.sch.setdefault("groups", []).append(new)
+                notify(ctx.sch, [m for m in mem if m != me], "您被加入群組", f"「{new['name']}」", "💬 聯絡")
+                store.save_school(ctx.sch)
+                st.query_params["g"] = new["id"]; st.rerun()
+    else:
+        nm = st.text_input("群組名稱", key="gnew_name", placeholder="例：國一教學組")
+        mem = st.multiselect("成員", [u["user_id"] for u in act], default=[me], format_func=lambda u: name(ctx, u),
+                             key="gnew_mem")
+        if st.button("建立", key="gnew_go", type="primary", disabled=not nm.strip()):
+            new = {"id": store.uid("G"), "name": nm.strip(), "kind": "group", "members": sorted(set(mem) | {me}),
+                   "created_by": me, "created_at": now(), "archived": False, "pinned": ""}
+            ctx.sch.setdefault("groups", []).append(new)
+            notify(ctx.sch, [m for m in new["members"] if m != me], "您被加入群組", f"「{new['name']}」", "💬 聯絡")
+            store.save_school(ctx.sch)
+            st.query_params["g"] = new["id"]; st.rerun()
 
 
 # ---------------- 講義回報 ----------------
+
+
 def handout_label(h: dict) -> str:
     return f"{h['grade']}｜第 {h['segment']} 次段考｜{h['title']}"
 
